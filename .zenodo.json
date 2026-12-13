@@ -1,0 +1,24 @@
+{
+  "title": "Recovering Rare Peaks of Sample Skewness from Graph Moments",
+  "description": "A high moment can be known to small relative error even if an entire peak of the contributing samples has been missed. Let G be the skewness of a normal sample of size n. We prove that under bias by G^(2m), the probabilities of the two peaks of √n G² each agree with an exact graph probability to exponentially small relative error. This holds in a fixed neighbourhood of the transition in m/√n, even when one peak is exponentially rare. We separate the peaks by applying a polynomial approximation to groups of terms held fixed across moment orders. Evaluating the graph probabilities by a saddle point gives relative error O(m^(−1/2)) on each side. We also obtain conditional Gaussian weak limits at both peaks.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "sample skewness",
+    "normal samples",
+    "high moments",
+    "graph enumeration",
+    "saddle point approximation",
+    "rare events"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

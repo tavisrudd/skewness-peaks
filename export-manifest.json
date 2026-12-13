@@ -1,5 +1,5 @@
 {
-  "content_sha256": "02deaacb1326aa5fb7b1a66f357a655587e1d28419a65da19274123a219ef959",
+  "content_sha256": "32d44b7406cd9c58ac8a263dbc455a3946d0e5d5c7f642d26fd7057e570d997f",
   "excluded_path_count": 0,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -11,6 +11,15 @@
       "role": "export-support",
       "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
       "source_blob": null
+    },
+    {
+      "bytes": 1296,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "19996f8490a3671e15203734665831b09c7f0b85ac2db164c4cd517016e63764",
+      "source_blob": "8e82072bd8b4725af220fba8ac181dd3cee793df"
     },
     {
       "bytes": 470,
@@ -35,17 +44,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "de40adc1efb001211f7965b37660ccc7cb83e9ffc1cfb10ba716aa6882577124",
+      "sha256": "a0dfd144db8340dfc9dcdbd97766f7aff6cea8093ed3abff89e67a19595fe553",
       "source_blob": null
     },
     {
-      "bytes": 2392,
+      "bytes": 2616,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "65086263a0c0df23e94e24aa3ec120495978660b543479063ed47b9f0c903142",
-      "source_blob": "9b5e24c343f8f392dad1613c9c16a203930b9014"
+      "sha256": "ceed286d82bd2c0f42b4fd313b96cb02a20ae766179563e80488c01a741a0f6d",
+      "source_blob": "e32bb66fd98cb4c295511bf99a1111e2432f1e24"
     },
     {
       "bytes": 470,

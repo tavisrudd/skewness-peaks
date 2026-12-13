@@ -1,5 +1,7 @@
 # Recovering Rare Peaks of Sample Skewness from Graph Moments
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25141297-blue.svg)](https://doi.org/10.5281/zenodo.25141297) · First public deposit 2026-12-13 ([10.5281/zenodo.25141298](https://doi.org/10.5281/zenodo.25141298))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](main.pdf) · [TeX source](main.tex)
