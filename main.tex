@@ -1,0 +1,706 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Rare events under a high moment tilt},
+ pdfkeywords={sample skewness, conditional limit, Gaussian moments, random graphs}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathcal N}
+\title{Recovering Rare Peaks of Sample Skewness from Graph Moments}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A high moment can be known to small relative error even if an entire
+peak of the contributing samples has been missed. Let $G$ be the skewness
+of a normal sample of size $n$. We prove that under bias by $G^{2m}$,
+the probabilities of the two peaks of $\sqrt n\,G^2$ each agree with
+an exact graph probability to exponentially small relative error. This
+holds in a fixed neighbourhood of the transition in $m/\sqrt n$, even
+when one peak is exponentially rare.
+We separate the peaks by applying a polynomial approximation to
+groups of terms held fixed across moment orders. Evaluating the graph
+probabilities by a saddle point gives relative error $O(m^{-1/2})$ on
+each side. We also obtain conditional Gaussian weak limits at both peaks.
+\end{abstract}
+
+\section{What a total moment can hide}
+
+Suppose two groups of samples contribute $1$ and $\ee^{-\eta m}$ to
+a moment, with $\eta>0$. Dropping the second group entirely still
+gives a relative error smaller than $1/m$ for large $m$. Even if we
+can see two terms in a calculation of the moment, how can we tell
+which samples contributed them?
+
+Take $n\ge3$ independent standard normal observations $Z_i$. Write
+\[
+ M_j=\frac1n\sum_{i=1}^n(Z_i-\bar Z)^j,\qquad
+ G=\frac{M_3}{M_2^{3/2}},\qquad Y=\sqrt n\,G^2.
+\]
+We sample in proportion to the contribution to the $2m$th moment of
+$G$. Thus for a positive integer $m$ the sample law is
+$\dd\PP_m=Y^m\dd\PP/\E Y^m$. We study two peaks of $Y$, where a peak
+means a region of concentration under this law.
+
+The second experiment pairs the $6m$ distinguishable slots of $2m$
+labelled vertices, three per vertex. Each pair gives an edge.
+Parallel edges and loops are allowed. Orient the edges arbitrarily.
+A flow assigns a label in $\mathbb Z/n\mathbb Z$ to each edge so
+that the incoming and outgoing sums agree at every vertex. Give a
+pairing probability proportional to its number of flows with every
+label nonzero. Reversing an edge negates its label, so this law
+$\QQ_m$ is independent of the orientations. Let $J$ be half the
+number of vertices in the largest component. Every component has
+even order by the degree sum.
+
+Put $c=m/\sqrt n$. Let $t_*$ be the unique root in $(1/2,1)$ of the first equation below, and define $c_*$ by the second.
+\[
+ -\log(1-t_*)=2t_*,\qquad
+ c_*=(18t_*(1-t_*))^{-1/2}.
+\]
+For $c$ near $c_*$ let $t=t(c)>1/2$ solve $18c^2t(1-t)=1$. The two centres are
+\[
+ a(c)=12c,\qquad b(c)=\frac{12c}{1-t(c)}.
+\]
+Write $a=a(c_*)$ and $b=b(c_*)$. Fix $a<D<b$ and put $K=\lfloor\delta m\rfloor$.
+
+\begin{theorem}[Recovery of each peak]\label{thm:transfer}
+For every sufficiently small fixed $\delta>0$ there are
+$\eps,\kappa>0$ such that, uniformly as $n\to\infty$ over all positive
+integers $m$ with $|c-c_*|\le\eps$,
+\begin{equation}\label{eq:transfer}
+ \frac{\PP_m(Y\le D)}{\QQ_m(J\le K)}=1+O(\ee^{-\kappa m}),
+ \qquad
+ \frac{\PP_m(Y>D)}{\QQ_m(J>K)}=1+O(\ee^{-\kappa m}).
+\end{equation}
+\end{theorem}
+
+The theorem compares probabilities in separate experiments. It gives
+no coupling and makes no assertion about an individual observation
+in the upper peak.
+
+The graph enters through Gaussian pairings. Once we remove the random
+radius of the centred sample, each pairing contributes exactly its flow
+count. To get back from moments to events we need more than this
+identity at order $m$. We sort the graph sum into rows according to the
+number $2s$ of vertices outside two-vertex components. Hold $s$ fixed
+and increase the order from $m$ to $m+1$. In the normalized graph sum
+the row gains a factor $(m+1)/(m+1-s)$. Restoring the sample moment
+adds a common factor asymptotic to $12c$. For $s/m$ near zero or
+$t(c)$ the resulting multipliers are close to $a(c)$ or $b(c)$,
+respectively.
+
+What matters is how well this approximation survives repeated
+differencing. A polynomial flat at both centres can separate the two
+groups if we control high differences up to degrees proportional to
+$m$. We do this on the \emph{exact} rows. An error bound for the total
+moment could already have lost the smaller group. Nor do we need a
+probability measure for each group of rows. Only the sample law must
+respect polynomial inequalities.
+
+\subsection*{Sizes and widths}
+Define the exponential rate for a component occupying a fraction $u$ of
+the vertices and the corresponding odds approximation by
+\begin{align}
+ F_c(u)&=u\log(18c^2u)-2u-(1-u)\log(1-u),\quad 0\le u\le1,
+             \label{eq:rate}\\
+ A(c)&=\frac{\exp\{-1+15c^2((1-t)^2-1)\}}{\sqrt{2t-1}},
+ \qquad r=n A(c)\exp\{mF_c(t)\}. \label{eq:odds}
+\end{align}
+Use continuous endpoint values. Along the stationary branch,
+$F_c(t)=-\log(1-t)-2t$ has derivative $2t/c>0$. At $c_*$ the rates
+balance, but the factor $n$ favours the upper peak. Comparable masses
+occur about $(\log n)/(2t_*)$ orders earlier (Corollary~\ref{cor:shift}).
+
+\begin{theorem}[Peak probabilities and conditional limits]\label{thm:peaks}
+In the setting of Theorem~\ref{thm:transfer}, decreasing $\eps$ if
+necessary, we have uniformly
+\begin{equation}\label{eq:sides}
+ \PP_m(Y\le D)=\frac{1+O(m^{-1/2})}{1+r},
+ \qquad
+ \PP_m(Y>D)=\frac{r}{1+r}\bigl(1+O(m^{-1/2})\bigr).
+\end{equation}
+The same estimates hold for the respective graph events.
+Along any sequence with $c\to c_0$ in this interval, put $t_0=t(c_0)$.
+Under $\PP_m$ the conditional weak limits are
+\begin{align*}
+ \sqrt m\log(Y/a(c))\mid Y\le D&\ \Longrightarrow\ \N(0,1),\\
+ \sqrt m\log(Y/b(c))\mid Y>D&\ \Longrightarrow\
+      \N\left(0,1+\frac{2t_0}{2t_0-1}\right).
+\end{align*}
+Each limit also holds with the logarithm replaced by its argument minus one.
+\end{theorem}
+
+For example, fix $c_0<c_*$ in the interior of this interval and take
+$m=\lfloor c_0\sqrt n\rfloor$. The upper probability is exponentially
+small, yet the upper conditional law still has a Gaussian limit.
+For $c_0>c_*$ the lower peak is rare. The error in \eqref{eq:sides}
+comes from evaluating the graph counts. The weak limits give no
+pointwise density estimate.
+
+\subsection*{Related work}
+Fisher \cite[\S\S4--5]{Fisher} computed low even moments of normal
+sample skewness in his normalization and gave a general reduction to
+moments of the third central moment. We use that reduction below,
+keeping the individual graph contributions.
+
+Two competing contributions also occur in large deviations for sums.
+Borovkov and Mogul'skii \cite[Theorem 2.2, (2.11)]{BM} give a relative
+equivalent for a tail probability as a sum of two terms in the
+semiexponential case. Smith \cite[(54) and the following discussion]{Smith}
+keeps both homogeneous and condensed terms through the transition,
+including a subcritical range for the condensed term.
+For zero-range condensation, Armend\'ariz, Grosskinsky and Loulakis
+\cite[Theorem 2.3(c)]{AGL} obtain a Bernoulli limit for a scaled
+maximum at criticality in their stretched exponential case $\lambda>1/2$.
+Here the question is how accurately the two parts of an exact moment
+count measure two events for a self-normalized sample statistic.
+
+For polynomial bounds on distribution functions from moments see, for
+example, Wu and Yang \cite[Example 4 and proof of Proposition 2]{WY}.
+Our separating polynomial is a rescaling of one in Frostig, Musco,
+Musco and Sidford \cite[Lemma 5.2]{FMMS}. The work in passing to
+\eqref{eq:transfer} is to control it beyond the interval between the
+centres and to pay for its growing degree from the variation of the rows.
+
+\section{From centred observations to flows}\label{sec:flows}
+
+Let $R^2=\sum_i(Z_i-\bar Z)^2$. The residual vector is a standard
+Gaussian on the hyperplane of coordinate sum zero. Its direction
+determines $G$ and is independent of $R$, with $R^2\sim\chi^2_{n-1}$.
+Set $X_i=\sqrt n(Z_i-\bar Z)$ and
+\[
+ C=\frac1n\sum_i X_i^3=R^3G,\qquad
+ b_\ell=\frac{\E C^{2\ell}}{(2\ell)!},\qquad
+ \sum_{\ell\ge0}b_\ell z^\ell=\exp\left(\sum_{j\ge1}\lambda_j z^j\right).
+\]
+All power series are formal. We use $\ell$ for a variable moment order,
+keeping $n$ fixed.
+
+Wick's formula pairs the slots at the $2\ell$ vertices, with covariance
+$n\ind_{i=j}-1$ for each pair and a factor $1/n$ for each vertex.
+Fix a pairing with vertex set $V$ and edge set $E$. Select the delta
+term on $S\subseteq E$. After summing the vertex indices we get
+\[
+ (-1)^{|E|-|S|} n^{|S|-|V|+k(S)},
+\]
+where $k(S)$ counts components of $(V,S)$ including isolated vertices.
+The power of $n$ counts unrestricted flows on $S$. Choose the labels
+outside a spanning forest freely, then solve from its leaves inward.
+The last equation in each component holds by conservation. Summing over
+$S$ excludes zero labels by inclusion-exclusion.
+
+Thus $(2\ell)!b_\ell$ is the total flow count. Since the weights
+multiply over components, expanding the formal exponential over
+partitions of labelled vertices shows that $(2j)!\lambda_j$ counts
+only connected pairings with their flows. In particular, with
+$d_j=(6j-1)!!/(2j)!$,
+\begin{equation}\label{eq:coeff}
+ 0\le\lambda_j\le n^{j+1}d_j,\qquad
+ b_1=\lambda_1=3(n-1)(n-2),\qquad
+ \lambda_2/b_1^2=15/n+O(n^{-2}).
+\end{equation}
+Indeed, a bridge forces label zero by summing conservation on one
+side. A vertex with a loop has a bridge. On two vertices the six
+remaining pairings each admit $(n-1)(n-2)$ flows, by choosing two
+nonzero labels with nonzero sum. On four vertices a connected loopless
+cubic graph is $K_4$ or a four-cycle with opposite edges doubled.
+For the latter, a doubled pair must send its two remaining slots to
+distinct vertices, which forces the opposite pair. There are six
+labelled possibilities. The counts divided by $4!$ are therefore
+$(3!)^4/4!=54$ and $6(3!)^4/(4!\,2!^2)=81$, respectively.
+Both types have $n^3(1+O(1/n))$ nowhere-zero flows. Indeed, adding
+a circulation around a cycle makes each edge on it uniform under
+unrestricted flows, so each edge excludes a fraction $1/n$.
+This gives $(54+81)/3^2=15$.
+
+Extracting the two-vertex components gives our rows. Write
+$\fall{x}{s}=x(x-1)\cdots(x-s+1)$, with empty product one. Then
+\begin{equation}\label{eq:rows}
+ R_\ell=\frac{\ell!\,b_\ell}{b_1^\ell}
+   =\sum_{s=0}^\ell \fall{\ell}{s} A_s,\qquad
+ A_s=[z^s]\exp\left(\sum_{j\ge2}\frac{\lambda_j}{b_1^j}z^j\right).
+\end{equation}
+Row $s$ uses $2s$ vertices outside the two-vertex components. The
+coefficient $A_s$ is unchanged when $\ell$ varies. Finally, writing
+$\nu=(n-1)/2$, the radial moment and gamma duplication give
+\begin{equation}\label{eq:radial}
+ \E Y^\ell=H(\ell)R_\ell,\qquad
+ H(x)=\left(\frac{\sqrt n\,b_1}{2}\right)^x
+ \frac{\Gamma(x+1/2)\Gamma(\nu)}{\sqrt\pi\,\Gamma(\nu+3x)}.
+\end{equation}
+Indeed $\E R^{6\ell}=2^{3\ell}\Gamma(\nu+3\ell)/\Gamma(\nu)$.
+
+\section{The two parts of the graph sum}\label{sec:graph}
+
+Call a component of $2j$ vertices large if $j>K_\ell=\lfloor\delta\ell\rfloor$.
+Let $S_\ell,L_\ell,U_\ell$ denote the parts of $R_\ell$ with zero,
+one and at least two large components. In particular the exact graph
+probabilities at order $m$ are $S_m/R_m$ and $(L_m+U_m)/R_m$.
+
+\begin{lemma}\label{lem:graph}
+Fix $\delta>0$ sufficiently small. Uniformly for $x=\ell/\sqrt n$ in
+a sufficiently small fixed neighbourhood of $c_*$, with $v=t(x)$,
+\begin{align}
+ S_\ell&=\exp(15x^2)(1+O(\ell^{-1})),\label{eq:small}\\
+ L_\ell&=\frac{n\exp\{-1+15x^2(1-v)^2+\ell F_x(v)\}}{\sqrt{2v-1}}
+              (1+O(\ell^{-1/2})),\label{eq:large}\\
+ U_\ell&=O(\ee^{-\eta\ell})\min(S_\ell,L_\ell)\label{eq:several}
+\end{align}
+for some $\eta>0$. Within $S_\ell$ the fraction with $s>h\ell$ is
+exponentially small for each fixed $h>0$. Within $L_\ell$ the same
+holds for $|j/\ell-v|>h$ or $s-j>h\ell$, where $2j$ is the size of
+the large component.
+\end{lemma}
+
+\begin{proof}
+We first estimate one connected weight and then sum the smaller
+components left over. The maximum for one large component must be
+compared to the rest of its own sum even when $F_x(v)<0$.
+
+\paragraph{One connected weight.}
+For $K_\ell<j\le\ell$ we claim
+\begin{equation}\label{eq:connected}
+ \frac{\lambda_j}{n^{j+1}d_j}=\ee^{-1}+O(1/j+j/n).
+\end{equation}
+Use a uniform pairing on $N=2j$ vertices in this calculation.
+If $B$ is its number of loops, choosing the vertices and the two
+slots for each loop gives
+\[
+ \E\fall Bp=\prod_{i=0}^{p-1}\frac{3(N-i)}{3N-2i-1}\quad(0\le p\le N).
+\]
+The first factor is $1+O(1/N)$ and all the others are at most one.
+Telescoping gives an error from one of $O((1+p^2)/N)$, a bound also
+valid for $p>N$ when the moment is zero. Inclusion-exclusion with
+coefficients $(-1)^p/p!$ gives $\Pr(B=0)=\ee^{-1}+O(1/N)$.
+Parallel edges are still allowed.
+
+To exclude disconnections and bridges, count nonempty subsets of size
+$k\le N/2$ with $q=0$ or $1$ crossing edges. For $k\equiv q\pmod2$
+the expected count is
+\[
+ \binom Nk\binom{3k}q\binom{3(N-k)}q q!\,
+ \frac{(3k-q-1)!!(3(N-k)-q-1)!!}{(3N-1)!!},
+\]
+with $(-1)!!=1$, and otherwise it is zero. Omit $k=q=1$, already
+excluded by looplessness. For fixed $k$ this is $O(N^{(q-k)/2})$,
+starting at $k=2$ or $3$. For $k\le N/4$ the ratio at $k+2$ to that
+at $k$ is $O((k+2)/N)$, since the binomial ratios together are
+$O((N/k)^2)$ and the double factorial ratio is $O((k/N)^3)$.
+This sums geometrically up to a small fixed fraction of $N$.
+Beyond it Stirling's formula gives log count
+$-N\mathcal H(k/N)/2+O(\log N)$, where
+$\mathcal H(u)=-u\log u-(1-u)\log(1-u)$. The total is $O(1/N)$.
+Every edge left on a connected bridgeless graph belongs to a cycle.
+The uniform-label argument of Section~\ref{sec:flows} loses at most
+$3j/n$ of its flows. This proves \eqref{eq:connected}.
+
+\paragraph{The remaining small components.}
+Let $S(p)$ be the small-component sum on $2p$ vertices, $0\le p\le\ell$,
+normalized as in \eqref{eq:rows} with the cutoff still $K_\ell$.
+For multiplicities $r_j$ its terms are
+\[
+ \fall ps\prod_{j=2}^{K_\ell}
+ \frac{(\lambda_j/b_1^j)^{r_j}}{r_j!},\qquad
+ s=\sum_{j=2}^{K_\ell}jr_j\le p.
+\]
+Even weighting these terms by $\ee^{\tau s}$ for a fixed $\tau>0$
+gives a bounded sum if $\delta$ is small enough. Indeed, replacing
+$\fall ps$ by $\ell^s$ and using \eqref{eq:coeff} bounds the sum by
+$\exp(\sum_{j=2}^{K_\ell}D_j)$ with
+\[
+ D_j=n^{j+1}d_j(\ell\ee^\tau/b_1)^j,\qquad
+ \frac{D_{j+1}}{D_j}=\frac{n\ell\ee^\tau}{b_1}
+ \left(54j+\frac{15}{2j+2}\right).
+\]
+Fix first a compact positive range of $x$ about $c_*$. Choose $\delta$
+so the ratios up to the cutoff stay below a constant less than one.
+Then $D_2=O(1)$ and $\sum_{j\ge3}^{K_\ell}D_j=O(1/\ell)$.
+Consequently all profiles using any $j\ge3$ contribute $O(1/\ell)$
+and the exponential weight gives the stated tail bound.
+
+For $j=2$ alone, replace $\fall p{2i}$ by $p^{2i}$.
+For $p\ge1$ their difference is bounded by $\binom{2i}2 p^{2i-1}$,
+by counting lists with a repeated entry. Multiplying by
+$(\lambda_2/b_1^2)^i/i!$ and summing gives error $O(p/n)$ since
+$p^2/n$ is bounded. At $p=0$ the formula is exact. Thus
+\begin{equation}\label{eq:remainder}
+ S(p)=\exp(15p^2/n)+O(1/\ell)
+\end{equation}
+uniformly, giving \eqref{eq:small} at $p=\ell$.
+
+\paragraph{A single large component.}
+Selecting its vertices gives exactly
+\[
+ L_\ell=\sum_{j=K_\ell+1}^\ell
+       \fall{\ell}{j}\frac{\lambda_j}{b_1^j}S(\ell-j).
+\]
+Write $u=j/\ell$. Stirling's formula gives
+$d_j=(54j/\ee)^j(2\pi j)^{-1/2}(1+O(1/j))$.
+Using \eqref{eq:connected} and \eqref{eq:remainder}, the summand on
+compact subintervals of $(\delta,1)$ is
+\begin{equation}\label{eq:summand}
+ \frac{n\exp\{-1+15x^2(1-u)^2+\ell F_x(u)\}}
+      {\sqrt{2\pi\ell u(1-u)}}(1+O(1/\ell)).
+\end{equation}
+Here replacing $b_1$ by $3n^2$ costs $1+O(\ell/n)$. Up to the endpoints
+the same factorial estimates bound the summand by a polynomial in
+$\ell$ times $\exp(\ell F_x(u))$, using $0!=1$.
+
+Since $F_x'(u)=\log(18x^2u(1-u))$, at $x=c_*$ the two maxima
+on $[0,1]$ are $0$ and $t_*$. On $[\delta,1]$ only $t_*$ remains.
+By continuity, for $x$ close enough to $c_*$ the maximum there is $v$,
+with a uniform positive gap outside any fixed small neighbourhood of
+$v$. In particular the loss there is exponential \emph{relative} to
+the summand near $v$. Also the small-component tail estimate applies
+conditionally for each $j$ since $S(\ell-j)\ge1$.
+
+Put $y=(j-\ell v)/\sqrt\ell$ and
+$B_x=-F_x''(v)=(2v-1)/(v(1-v))$. In a small fixed neighbourhood of
+$v$, Taylor's theorem and uniform strict concavity give
+\[
+ \left|\exp\{\ell(F_x(u)-F_x(v))\}-\ee^{-B_xy^2/2}\right|
+ \le C\ell^{-1/2}|y|^3\ee^{-\gamma y^2}
+\]
+for constants $C,\gamma>0$, by the mean value theorem for the
+exponential. The smooth prefactor in \eqref{eq:summand} varies
+relatively by $O(|y|/\sqrt\ell)$. The Gaussian Riemann sum with mesh
+$1/\sqrt\ell$ differs from its integral by $O(1/\sqrt\ell)$, bounded
+by the mesh times the integral of the absolute derivative.
+The integral contributes $\sqrt{2\pi/B_x}$, giving \eqref{eq:large}.
+
+\paragraph{Several large components.}
+For fractions $u_i=j_i/\ell$ of total $u$, the corresponding weight is
+at most $\fall{\ell}{u\ell} S(\ell-u\ell)\prod_i(\lambda_{j_i}/b_1^{j_i})$.
+Stirling's formula bounds this by a polynomial times
+\[
+ \exp\left\{\ell\left(F_x(u)-u\log u+\sum_i u_i\log u_i\right)\right\}.
+\]
+There are at most $1/\delta$ parts and polynomially many choices.
+Merging two parts $p,q\ge\delta$ gains at least $2\delta\log2$ in
+rate, since $(p+q)\log(p+q)-p\log p-q\log q$ increases in each
+argument. Now $F_x(u)\le F_x(v)$. Shrink the neighbourhood so
+$|F_x(v)|<\delta\log2$. The loss is exponential relative to both
+\eqref{eq:small} and \eqref{eq:large}, proving \eqref{eq:several}.
+\end{proof}
+
+Dividing \eqref{eq:large} by \eqref{eq:small} at $\ell=m$ gives
+$r(1+O(m^{-1/2}))$. Normalizing the two weights and using
+\eqref{eq:several} proves the graph assertion of Theorem~\ref{thm:peaks}.
+We now set aside this approximation and work with the exact rows.
+
+\section{Separating the peaks}\label{sec:separate}
+
+We want to evaluate $\E_m\ind_{\{Y>D\}}$, where $\E_m$ denotes
+expectation under $\PP_m$. We first choose the shape of a polynomial
+bound. How high its degree can be will depend on the graph rows.
+
+\subsection{A step bound on the whole real line}
+
+Write $z=(y-a)/(b-a)$ and $\theta=(D-a)/(b-a)$. For an even integer
+$d\ge2$ put
+\[
+ P(y)=\frac{\int_0^z [u(1-u)]^{d-1}\dd u}
+               {\int_0^1 [u(1-u)]^{d-1}\dd u},\qquad
+ W(y)=[z(1-z)]^d .
+\]
+In the notation of \cite[Lemma 5.2]{FMMS}, substitution gives
+$P(y)=(1+p_{d-1}(2z-1))/2$. The statistic can lie outside $[a,b]$,
+so we need a bound there too. For a constant $C_1\ge1$ independent of $d$,
+\begin{equation}\label{eq:envelope}
+ |\ind_{\{y>D\}}-P(y)|\le C_1^d W(y)\qquad(y\in\R).
+\end{equation}
+Indeed the reciprocal denominator grows at most exponentially by
+restriction to $[1/4,3/4]$. For $z<0$ the absolute numerator is at most
+$|z|^d(1-z)^{d-1}/d$, while for $0\le z\le\theta$ it is at most
+$z^d/d$ and $1-z\ge1-\theta$. Reflecting $z$ and $\theta$ about
+$1/2$ gives the bound for $z>\theta$ because reflection replaces $P$
+by $1-P$. Evenness of $d$ makes $W$ nonnegative.
+
+Thus it suffices to compute $\E_m P(Y)$ and to make $C_1^d\E_m W(Y)$
+small. At $a$ both $P$ and $W$ vanish to order $d$. At $b$ the same
+holds for $P-1$ and $W$. So in expansions about either centre we
+only need the constant term and powers of orders $d$ through $2d$.
+In the bases of powers of $y$, $y-a$ or $y-b$, the absolute coefficient
+sums of $P,P-1,W$ are at most $C_2^d$ with $C_2\ge1$ independent of
+$d$. This follows by the binomial expansion and submultiplicativity
+of the coefficient sum under products, since all affine substitutions
+are fixed.
+
+\subsection{The same rows at different orders}
+
+For small fixed $h>0$ use disjoint intervals
+$I_0=[0,h]$ and $I_1=[t_*-h,t_*+h]$ bounded away from $1$.
+Retain the rows $s/m\in I_g$ for $g=0,1$ even when the order changes
+to $\ell=m+k$. In particular the denominator here stays $m$.
+
+For sufficiently small $\alpha>0$ and $|c-c_*|$ small enough, the
+two retained sums in \eqref{eq:rows} at $0\le k\le\alpha m$ equal
+$S_\ell$ and $L_\ell$, respectively, up to additive errors
+$O(\ee^{-\gamma m}R_\ell)$ for some $\gamma>0$. Indeed, take
+$\alpha<h/8$ and $|t(\ell/\sqrt n)-t_*|<h/8$. Within $S_\ell$
+discard $s>h\ell/2$. Within $L_\ell$ discard
+$|j/\ell-t(\ell/\sqrt n)|>h/8$ and $s-j>h\ell/8$.
+The surviving rows lie in the respective intervals since
+$|s/m-s/\ell|\le\alpha$. Lemma~\ref{lem:graph} bounds all losses,
+including $U_\ell$ and any rows $s>m$. Once chosen, $\gamma$ works
+also for smaller $\alpha$ and smaller neighbourhoods.
+
+Define linear functionals on polynomials by their values on monomials,
+\begin{equation}\label{eq:functionals}
+ T_g(y^k)=\sum_{s/m\in I_g} w_s f_s(k),\qquad
+ w_s=\frac{\fall ms A_s}{R_m},\qquad
+ f_s(z)=\frac{H(m+z)\fall{m+z}s}{H(m)\fall ms}.
+\end{equation}
+At $k=0$ these give the retained fractions of $R_m$. At other orders
+\eqref{eq:radial} and the discarded-row bound give
+\begin{equation}\label{eq:omit}
+ \left|\E_mY^k-T_0(y^k)-T_1(y^k)\right|
+ \le C'\ee^{-\gamma m}C^k,\qquad 0\le k\le\alpha m .
+\end{equation}
+Indeed the error is at most $O(\ee^{-\gamma m})\E_mY^k$.
+The ratio $H(\ell+1)/H(\ell)$ is bounded by the gamma recurrence.
+So is $R_{\ell+1}/R_\ell$ by Lemma~\ref{lem:graph}, since the phase
+\begin{equation}\label{eq:phase}
+ \Phi_n(q)=qF_{q/\sqrt n}(t(q/\sqrt n)),\qquad
+ \Phi_n'(q)=-\log(1-t(q/\sqrt n))
+\end{equation}
+has bounded derivative here. The identity follows by stationarity.
+Take $C\ge1$ independent of any further decrease in $\alpha$.
+
+\subsection{High centred powers}
+
+Write $p_0=a$ and $p_1=b$. For a single retained row,
+applying its functional to $(y-p_g)^j$ amounts to taking a forward
+difference of order $j$. The estimate below uses analyticity on a
+disc with radius proportional to $m$.
+
+\begin{lemma}\label{lem:difference}
+Given $L>0$, choose $h$ and the neighbourhood of $c_*$ sufficiently
+small. For all sufficiently small fixed $\beta>0$, let $d$ be the
+largest even integer at most $\beta m$. Then for large $m$,
+\[
+ |T_g((y-p_g)^j)|\le \ee^{-Ld}
+ \qquad (d\le j\le2d,\ g=0,1).
+\]
+\end{lemma}
+\begin{proof}
+For $s/m\in I_g$, write $f_s(z)=p_g^z\exp B_s(z)$ with $B_s(0)=0$.
+On $|z|\le\rho m$ for a small fixed $\rho>0$, each falling factor
+and both varying gamma arguments have positive real part, uniformly
+since $t_*<1$. The gamma function has no zeros there, so this analytic
+logarithm exists. We have
+\begin{equation}\label{eq:log}
+ |B_s(z)|\le C_0\left((h+|c-c_*|+m^{-1})|z|+|z|^2/m\right)
+\end{equation}
+with $C_0$ independent of small $h$. To see the linear term, use
+$\psi(x)=(\log\Gamma)'(x)=\log x+O(1/x)$ for real $x$ large.
+By \eqref{eq:radial},
+\[
+ (\log H)'(m)=\log(\sqrt n\,b_1/2)+\psi(m+1/2)-3\psi(\nu+3m)
+             =\log(12c)+O(1/m).
+\]
+The falling factors add $\sum_{i=0}^{s-1}(m-i)^{-1}
+=-\log(1-s/m)+O(1/m)$. Subtracting $\log p_g$ gives the required
+bound at zero. On the disc, the series
+$\psi'(w)=\sum_{i\ge0}(w+i)^{-2}$ and the inverse squares from
+the falling factors bound $|B_s''|$ by $O(1/m)$, proving \eqref{eq:log}.
+
+Put $U=\exp B_s$ and $\Delta U(x)=U(x+1)-U(x)$. Binomial expansion
+gives the row contribution without $w_s$ as
+\[
+ p_g^j\Delta^j U(0)
+ =p_g^j\int_{[0,1]^j} U^{(j)}(u_1+\cdots+u_j)\dd u_1\cdots\dd u_j.
+\]
+Fix $T>2b\exp(L+1)$. On circles of radius $Td$ about real points
+in $[0,2d]$, \eqref{eq:log} gives $|B_s|\le d$ provided
+\[
+ (T+2)\beta\le\rho,\qquad
+ C_0\left((h+|c-c_*|+m^{-1})(T+2)+(T+2)^2\beta\right)\le1.
+\]
+Choose $h$ and the neighbourhood first, then $\beta$ small enough for
+both inequalities at large $m$. Cauchy's estimate bounds the absolute
+row contribution by
+$p_g^j j!(Td)^{-j}\ee^d\le(2p_g/T)^j\ee^d\le\ee^{-Ld}$.
+The weights $w_s$ are nonnegative and sum to at most one on each group.
+\end{proof}
+
+\subsection{From absolute to relative error}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Take $L>\log(C_1C_2)+2$. Choose $h$ and the neighbourhood as in
+Lemma~\ref{lem:difference}, fixing $\alpha$ and $\gamma$ in
+\eqref{eq:omit} after any further necessary restriction. Now take
+$\beta$ small enough for that lemma and $2\beta\le\alpha$.
+Both $C_1^d\E_m W(Y)$ and $|\E_m P(Y)-T_1(1)|$ are bounded, up to
+a constant factor, by
+\[
+ \exp\{-(L-\log(C_1C_2))d\}
+ +\exp\{-\gamma m+d\log(C_1C_2 C^2)\}.
+\]
+Indeed \eqref{eq:omit} in ordinary powers gives the second term.
+Expanding instead at $p_g$ inside $T_g$ gives the first by the
+vanishing orders and Lemma~\ref{lem:difference}. The only surviving
+constant is the value one of $P$ at $b$ in $T_1$.
+We used the polynomial inequality \eqref{eq:envelope} only for the
+actual sample, without assuming either $T_g$ positive on nonnegative
+polynomials.
+
+Choose $\beta$ smaller if necessary so the second exponent is at most
+$-\gamma m/2$. Then \eqref{eq:envelope} gives, for some $\xi>0$,
+\[
+ \PP_m(Y>D)=T_1(1)+O(\ee^{-\xi m})
+           =\QQ_m(J>K)+O(\ee^{-\xi m}),
+\]
+using the row bound at $k=0$ and \eqref{eq:several}. Complementation
+gives the same absolute error below $D$. By the graph estimates the
+smaller graph probability is bounded below by a constant times
+$n^{-1}\exp(-m|F_c(t)|)$. Finally shrink the neighbourhood to make
+$|F_c(t)|<\xi/4$. Since $n$ is of order $m^2$, division gives
+\eqref{eq:transfer} on both sides.
+\end{proof}
+
+The comparison is uniform for $D$ in any fixed compact subinterval of
+$(a,b)$, with a neighbourhood chosen for that subinterval. Indeed
+\eqref{eq:envelope} only needs a positive lower bound on
+$\min(\theta,1-\theta)$. Subtracting the comparisons at the endpoints
+shows that the mass between them is exponentially small even relative
+to the smaller peak.
+
+\section{Widths and the location of the transition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:peaks}]
+Theorem~\ref{thm:transfer} and the graph estimates give
+\eqref{eq:sides}. To see the width of a peak we now shift the moment
+order by $O(\sqrt m)$ in either direction. Work in a smaller closed
+neighbourhood so that all such shifts remain in the range of the
+estimates. They need not stay in a range where both peaks have
+comparable mass.
+
+Write $E_0=\{Y\le D\}$ and $E_1=\{Y>D\}$. For $g=0,1$ put
+$V_0(\ell)=S_\ell$ and $V_1(\ell)=L_\ell$. For integer $|k|\le B\sqrt m$
+with fixed $B$, uniformly,
+\[
+ \E_m(Y^k\mid E_g)
+ =\frac{\E[Y^{m+k}\ind_{E_g}]}{\E[Y^m\ind_{E_g}]}
+ =\frac{H(m+k)V_g(m+k)}{H(m)V_g(m)}(1+o(1)).
+\]
+Indeed, the relative comparison at each order cancels $R_\ell$ in
+\eqref{eq:radial}, and \eqref{eq:several} absorbs $U_\ell$ on the
+upper side. Negative powers are harmless since $m+k>0$ eventually.
+The centred cubic is a nonzero polynomial for $n\ge3$, so $Y>0$
+almost surely, and $Y$ is bounded for fixed $n$ by compactness of
+the residual unit sphere.
+
+In \eqref{eq:small} and \eqref{eq:large} the smooth prefactors have
+ratios tending to one. Only the upper side contributes a phase
+difference $\Phi_n(m+k)-\Phi_n(m)$. By \eqref{eq:phase} and implicit
+differentiation of $18m^2t(1-t)=n$,
+\[
+ \Phi_n'(m)=-\log(1-t),\qquad
+ \Phi_n''(m)=\frac{2t}{m(2t-1)}.
+\]
+From the gamma derivatives used in \eqref{eq:log},
+$(\log H)'(m)=\log(12c)+O(m^{-1})$ and
+$(\log H)''(m)=1/m+O(m^{-2})$, using
+$\psi'(x)=1/x+O(x^{-2})$ by integral comparison. Both third
+derivatives are $O(m^{-2})$ throughout the shift range, by the
+stationary equation and the differentiated series for $\psi'$.
+Thus for $p_0(c)=a(c)$ and $p_1(c)=b(c)$,
+\[
+ \log\E_m\left((Y/p_g(c))^k\mid E_g\right)
+ =\frac{k^2}{2m}\left(1+g\frac{2t}{2t-1}\right)+o(1).
+\]
+We have expanded only the explicit smooth functions.
+
+For any fixed real $u$ this evaluates the log moment generating
+function of $\sqrt m\log(Y/p_g(c))$ at the lattice points $k/\sqrt m$
+nearest $u$. It exists on any fixed bounded interval for large $m$
+by the same cancellation of negative powers. Convexity bounds its
+value at $u$ above by interpolation between the adjacent points and
+below by extending the secant through the two consecutive points
+immediately to the left. The extrapolation distance is at most one
+mesh, so both bounds have the same Gaussian limit. Convergence of
+moment generating functions gives the asserted weak limits. Applying
+the delta method to the exponential gives the ratio versions.
+\end{proof}
+
+At the level of exponential rates the two contributions balance
+at $c_*$. The factor $n$ in \eqref{eq:odds} moves the actual
+transition by a growing number of moment orders.
+
+\begin{corollary}\label{cor:shift}
+If $h_n=m-c_*\sqrt n+(\log n)/(2t_*)\to h\in\R$, then under $\PP_m$,
+\[
+ Y\Longrightarrow (1-w)\delta_a+w\delta_b,\qquad
+ \frac{w}{1-w}=A(c_*)\ee^{2t_*h}.
+\]
+Every real $h$ occurs along a subsequence of integer orders.
+\end{corollary}
+\begin{proof}
+At $q=c_*\sqrt n$ the phase vanishes and its slope is $2t_*$.
+Taylor expansion gives
+$\Phi_n(m)=2t_*h_n-\log n+O((\log n)^2/\sqrt n)$.
+Insert this in \eqref{eq:odds} and apply Theorem~\ref{thm:peaks}.
+For the subsequences, $c_*\sqrt n-(\log n)/(2t_*)+h$ eventually
+increases to infinity in steps tending to zero. Take its first
+crossing of each sufficiently large integer $m$.
+\end{proof}
+
+At $m=c_*\sqrt n+O(1)$ the upper peak already has probability tending
+to one. In the shifted window a single increment of $m$ multiplies
+the limiting odds by $\ee^{2t_*}=b/a$, exactly the ratio of the two
+values by which the extra power of $Y$ weights the peaks.
+
+\input{disclosure}
+\begin{thebibliography}{9}
+\bibitem{AGL}
+I.~Armend\'ariz, S.~Grosskinsky and M.~Loulakis,
+\emph{Zero-range condensation at criticality},
+\href{https://arxiv.org/abs/0912.1793v2}{arXiv:0912.1793v2} (2011).
+
+\bibitem{BM}
+A.~A.~Borovkov and A.~A.~Mogul'skii,
+\emph{Integro-local and integral theorems for sums of random variables
+with semiexponential distributions}, Siberian Math. J., Russian original
+\href{https://www.mathnet.ru/eng/smj930}{Sibirsk. Mat. Zh. \textbf{47}
+(2006), 1218--1257}.
+
+\bibitem{Fisher}
+R.~A.~Fisher, \emph{The moments of the distribution for normal samples
+of measures of departure from normality},
+\href{https://doi.org/10.1098/rspa.1930.0185}{Proc. Roy. Soc. London A
+\textbf{130} (1930), 16--28}.
+
+\bibitem{FMMS}
+R.~Frostig, C.~Musco, C.~Musco and A.~Sidford,
+\emph{Principal Component Projection Without Principal Component Analysis},
+\href{https://arxiv.org/abs/1602.06872v1}{arXiv:1602.06872v1} (2016).
+
+\bibitem{Smith}
+N.~R.~Smith, \emph{Subleading-order theory for condensation transitions
+in large deviations of sums of independent and identically distributed
+random variables},
+\href{https://arxiv.org/abs/2503.19581v2}{arXiv:2503.19581v2} (2025).
+
+\bibitem{WY}
+Y.~Wu and P.~Yang, \emph{Optimal estimation of Gaussian mixtures via
+denoised method of moments},
+\href{https://arxiv.org/abs/1807.07237v2}{arXiv:1807.07237v2} (2019).
+\end{thebibliography}
+\end{document}
