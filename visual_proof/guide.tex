@@ -1,0 +1,300 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How graphs recover a rare peak of sample skewness},pdflang={en},
+ pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Recovering Rare Peaks of Sample Skewness from Graph Moments}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/skewness-peaks}{\mono{github.com/tavisrudd/skewness-peaks}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/6}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\newcommand{\gap}{\par\vspace{8pt}}
+\newcommand{\bn}[1]{{\color{blue}#1}}
+\newcommand{\rn}[1]{{\color{red}#1}}
+\newcommand{\pairat}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[solidline] (0,0) to[bend left=58] (1.5,0) to[bend left=58] (0,0)--(1.5,0);
+\foreach \x in {0,1.5}\fill[blue] (\x,0) circle(3pt);\end{scope}}
+\newcommand{\fourat}[2]{\begin{scope}[shift={(#1,#2)}]
+\draw[highlight] (0,0)--(2,0)--(1,1.75)--cycle;
+\foreach \p in {(0,0),(2,0),(1,1.75)}{\draw[highlight] (1,.6)--\p;\fill[red]\p circle(3pt);}
+\fill[red] (1,.6) circle(3pt);\end{scope}}
+\newcommand{\peaks}{\draw[axis] (.45,.7)--(11.65,.7) node[right] {$Y$};
+\draw[solidline,domain=.6:5.5,samples=90] plot(\x,{.7+4*exp(-2*(\x-2.6)^2)});
+\draw[highlight,domain=5.5:11.4,samples=100] plot(\x,{.7+.42*exp(-.86*(\x-8.6)^2)});
+\draw[dashed] (5.5,.7)--(5.5,4.4) node[above] {$D$};}
+\begin{document}\color{ink}\raggedright
+\mono{VISUAL GUIDE / SAMPLE SKEWNESS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}How graphs recover\\a rare peak of\\sample skewness\par}
+\vspace{15pt}{\sizeat{15}{19}A visual guide to the proof\par}
+\vspace{28pt}{\sizeat{13}{16}Recovering Rare Peaks of Sample Skewness\\from Graph Moments\par}
+\vspace{10pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.5\linewidth}
+\begin{fig}
+\peaks
+\pairat{.2}{5.9}\pairat{2}{5.9}\pairat{3.8}{5.9}
+\fourat{6.6}{5.1}\pairat{9.2}{5.9}
+\draw[->,red] (8.6,4.7)--(8.6,1.42);
+\node[right] at (8.75,3) {rare peak};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad A high moment gives extra weight to unusually skewed samples. A whole peak can disappear in the rounding. Counting graphs with a large connected component recovers its share. The shapes and graphs are schematic.}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in six plates}
+
+\plate{1}{TWO EXPERIMENTS}{How much can an accurate moment miss?}
+{Suppose two groups contribute $1$ and $10^{-6}$. Report the sum as $1$. How large is the error for the smaller group?}
+\begin{panel}
+\sub{Change the denominator}{exact example}
+Measure the same omission twice. In the second row divide by the missing contribution alone.
+\begin{fig}
+\foreach \x/\t in {1/{10^{-6}},4/{10^{-4}},7/{10^{-2}},10/1}{
+\draw[secondary] (\x,1)--++(0,-.15) node[below] {$\t$};}
+\draw[axis] (.5,1)--(11,1);\node at (5.5,1.42) {relative error};
+\draw[solidline] (1,1.1)--(1,4.25) node[right]{total\quad $1/1\,000\,001$};
+\draw[highlight] (10,1.1)--(10,3.1) node[left=4pt]{smaller group\quad $1/1$};
+\fill[blue] (1,4.25) circle(3pt);\fill[red] (10,3.1) circle(3pt);
+\end{fig}
+\captionline{Logarithmic scale. The first error rounds to one part in a million. The second is $100\%$.}
+\gap
+For a positive integer $m$, take $n\ge3$ independent standard normal observations. Let $M_j$ be the average of the $j$th powers of their deviations from the sample mean. Write
+\[G=M_3/M_2^{3/2},\qquad Y=\sqrt n\,G^2.\]
+Weight each sample by $Y^m$ and normalize. This gives the probability law $P_m$ of contributions to the $2m$th moment of skewness.
+\end{panel}\hfill
+\begin{panel}
+\sub{Ask two yes or no questions}{from the paper}
+Does $Y$ exceed a threshold $D$ between the two limiting centres? In a separate experiment, does the largest graph component contain more than $2K$ vertices?
+\begin{fig}
+\peaks
+\node[red] at (8.6,2.5) {$Y>D$};
+\node[blue] at (3.95,3.95) {$Y\le D$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad The two peaks are regions of concentration under $P_m$. Either can be rare. The sketch gives no density estimate.}
+\gap
+Let $J$ be half the largest component size in the graph law $Q_m$ on plate 2. For $K=\lfloor\delta m\rfloor$ with $\delta>0$ fixed and small enough, the paper proves
+\[\frac{P_m(Y>D)}{Q_m(J>K)}=1+O(e^{-\kappa m})\]
+for some $\kappa>0$, uniformly as $n$ grows with $c=m/\sqrt n$ in a sufficiently small fixed neighbourhood of the transition $c_*$ (plate 4). The same holds for the two complementary events.
+\end{panel}
+\takeaway{Each probability gets its own relative error bound, even when it is exponentially small.}
+
+\plate{2}{GAUSSIAN PAIRINGS}{Why should a graph know about skewness?}
+{Each cube supplies three slots. Pairing the factors of a Gaussian moment joins those slots into edges.}
+\begin{panel}
+\sub{Balance three edges}{exact example}
+Give each of $2m$ labelled vertices three distinct slots. Pair all $6m$ slots. Loops and parallel edges are allowed. Direct each edge and give it a nonzero label modulo $n$.
+\begin{fig}
+\draw[solidline,->,shorten >=4pt] (2,2.6) to[bend left=36] node[above] {$x$} (9,2.6);
+\draw[solidline,->,shorten >=4pt] (2,2.6)--node[above] {$y$} (9,2.6);
+\draw[highlight,->,shorten >=4pt] (9,2.6) to[bend left=36] node[below] {$x+y$} (2,2.6);
+\foreach \x in {2,9}\fill[ink] (\x,2.6) circle(3pt);
+\end{fig}
+\captionline{At each vertex the incoming and outgoing sums must agree. Reversing an edge negates its label.}
+\gap
+Pick $x$ in $n-1$ ways. For $y$, avoid $0$ and $-x$. The return label is forced. This pairing has $(n-1)(n-2)$ flows.
+\gap
+Give each pairing weight equal to its flow count and divide by the total. This is $Q_m$. Every component has even size since its degree sum is three times its size and twice its edge count.
+\end{panel}\hfill
+\begin{panel}
+\sub{Recover the same count by cancellation}{local argument}
+Write $Z_i$ for observation $i$. Set $X_i=\sqrt n(Z_i-\bar Z)$. Each paired edge in Wick's formula contributes the covariance $n\,{\bf1}_{i=j}-1$. Expand the product for our three edges and average over both vertex indices.
+\begin{fig}
+\foreach \x/\k/\expr/\term in {1.3/3/{n^3/n}/{n^2},4.4/2/{-3n^2/n}/{-3n},7.5/1/{3n/n}/{+3},10.6/0/{-1}/{-1}}{
+\foreach \i in {1,2,3}{\ifnum\i>\k \draw[secondary,dashed] (\x-.8,4.9-.38*\i)--++(1.6,0);\else\draw[solidline] (\x-.8,4.9-.38*\i)--++(1.6,0);\fi}
+\node at (\x,2.6) {$\expr$};\node[blue] at (\x,1.3) {\large $\term$};}
+\end{fig}
+\captionline{One representative per column. A solid edge requires $i=j$, costing a single factor $1/n$ even if all three are solid. Dashes choose $-1$.}
+\gap
+The sum is $n^2-3n+2$. In general, inclusion--exclusion removes every zero edge label. Section 2 also removes the independent Gaussian radius $R$ using $\sum_i X_i^3/n=R^3G$ and $R^2=\sum_i(Z_i-\bar Z)^2$.
+\end{panel}
+\takeaway{Every pairing contributes its exact flow count. The radius supplies a common factor.}
+
+\plate{3}{CHANGING THE MOMENT ORDER}{Keep the same row when you add two vertices}
+{Set aside every two-vertex component. Call the number of vertices left $2s$. Keep $n$ fixed as the order changes.}
+\begin{panel}
+\sub{What stays behind?}{exact example}
+At order $m=4$ there are eight vertices. Read across each row. The new pair changes the total size but leaves the count $2s$ unchanged.
+\begin{fig}
+\foreach \x in {1,3.2,5.4,7.6}\pairat{\x}{4.2}
+\fourat{.8}{.7}\pairat{5.4}{1.4}\pairat{7.6}{1.4}
+\node at (4,1.4) {$s=2$};
+\node at (5,5.12) {$s=0$};
+\draw[dashed] (9.45,.2)--(9.45,5.2);
+\pairat{10}{4.2}\pairat{10}{1.4}
+\end{fig}
+\captionline{The upper row consists entirely of pairs. The lower row has four vertices in one larger component. These examples illustrate row membership only.}
+\gap
+A row can contain several component sizes. In particular $s$ need not equal $J$, half the largest size. Section 3 controls the cost of grouping by $s$ when the question concerns $J$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cancel the common factors}{local argument}
+After extracting the pairs, Section 2 writes the contribution of row $s$ to $\mathbb E Y^m$ as $H(m)\,(m)_s A_s$. Here $H$ is common to all rows and $A_s$ is independent of the order.
+\begin{fig}
+\node at (6,4.7) {For $s=2$ the falling factorial has two factors.};
+\node at (2,3.3) {$m=4$};
+\node at (2,1.9) {$m+1=5$};
+\node[blue] at (6,3.3) {\Large $4$};\node[red] at (7.6,3.3) {\Large $3$};
+\node[red] at (4.4,1.9) {\Large $5$};\node[blue] at (6,1.9) {\Large $4$};
+\draw[solidline] (5.7,1.6)--(6.3,3.6);
+\node at (10,2.6) {\Large $5/3$};
+\end{fig}
+\captionline{Divide the second row by the first. Only the entering and departing factors survive. For $s=0$ both products are empty.}
+\gap
+In general $(m)_s=m(m-1)\cdots(m-s+1)$. The multiplier is
+\[\frac{H(m+1)}{H(m)}\frac{m+1}{m+1-s}
+  \ \sim\ \frac{12c}{1-s/m}\]
+when $c=m/\sqrt n$ stays near the transition and $s/m$ stays away from one. The common ratio follows from the radial formula in Section 2.
+\end{panel}
+\takeaway{The same change of order multiplies different rows by different amounts.}
+
+\plate{4}{THE TRANSITION}{Two groups of graphs pick out two centres}
+{Let $u$ be the fraction of vertices in a large component. Compare its exponential growth rate with the rate zero of the small components.}
+\begin{panel}
+\sub{Find the second maximum}{from the paper}
+Section 3 gives the rate
+\[F_c(u)=u\log(18c^2u)-2u-(1-u)\log(1-u).\]
+\begin{fig}
+\draw[axis] (.8,4.6)--(11.6,4.6) node[right] {$u$};
+\draw[secondary] (.8,4.6)--(.8,.48);
+\foreach \y/\l in {4.6/0,2.6/{-.1},.6/{-.2}}\draw (.7,\y)--(.9,\y) node[left=4pt] {$\l$};
+\draw[solidline,samples=200,domain=.00001:.99999] plot({.8+10*\x},{4.6+20*(\x*ln(\x/(.79681213*.20318787))-2*\x-(1-\x)*ln(1-\x))});
+\foreach \x/\l in {.8/0,8.768/{t_*},10.8/1}\node[above] at (\x,4.7) {$\l$};
+\fill[blue] (.8,4.6) circle(3pt);\fill[red] (8.768,4.6) circle(3pt);
+\end{fig}
+\captionline{Rate at $c_*$, plotted with $t_*\simeq0.796812$. Both maxima have height zero. The vertical scale measures exponential rate, not probability.}
+\gap
+Set $F'_c(u)=\log(18c^2u(1-u))=0$. The larger root $t=t(c)>1/2$ gives the interior maximum. It ties the endpoint when
+\[-\log(1-t_*)=2t_*,\qquad 18c_*^2t_*(1-t_*)=1.\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the two multipliers}{local argument}
+The graph estimates concentrate the relevant rows near $s/m=0$ and $s/m=t(c)$. Substitute these values into plate 3.
+\begin{fig}
+\draw[axis] (1,.7)--(11.4,.7) node[right] {$s/m$};
+\draw[axis] (1,.7)--(1,5.1);
+\draw[solidline,domain=0:.85,samples=90] plot({1+11*\x},{.7+.64/(1-\x)});
+\draw[dashed] (1,3.85)--(9.765,3.85)--(9.765,.7) node[below] {$t_*$};
+\fill[red] (9.765,3.85) circle(3pt);
+\fill[blue] (1,1.34) circle(3pt);
+\node[left] at (1,1.34) {$1$};
+\node[left] at (1,3.85) {$4.92$};
+\node at (4.5,4.62) {multiplier in units of $12c$};
+\node[below] at (1,.7) {$0$};
+\end{fig}
+\captionline{At the transition the second multiplier is about $4.92$ times the first. This curve plots $1/(1-s/m)$ in the large-order limit.}
+\gap
+Raising the moment order by one inserts one factor of $Y$. This points to the centres
+\[a(c)=12c,\qquad b(c)=12c/(1-t(c)).\]
+One multiplier measures a mean. To separate two events we need control of many successive orders.
+\end{panel}
+\takeaway{The graph sum suggests where to cut. We still have to show how much lies on each side.}
+
+\plate{5}{RECOVERING THE RARE EVENT}{How can moments measure a step?}
+{Write $a=a(c_*)$, $b=b(c_*)$ and fix $a<D<b$. Rescale by $z=(Y-a)/(b-a)$ so the two reference centres land at zero and one.}
+\begin{panel}
+\sub{Make the polynomial flat at both ends}{exact example}
+Take $D$ halfway between the centres. Compare the indicator of $z>1/2$ with $P(z)=3z^2-2z^3$.
+\begin{fig}
+\draw[axis] (.6,.9)--(11.25,.9) node[right] {$z$};
+\draw[secondary,dashed,thick] (.9,.9)--(6,.9)--(6,4.45)--(11.1,4.45);
+\draw[solidline,samples=85,domain=-.18:1.18] plot({2.25+7.5*\x},{.9+3.55*(3*\x^2-2*\x^3)});
+\foreach \x/\l in {2.25/0,6/{1/2},9.75/1}\node[below] at (\x,.86) {$\l$};
+\fill[blue] (2.25,.9) circle(3pt);\fill[red] (9.75,4.45) circle(3pt);
+\node at (3.3,3.84) {$P'(0)=0$};\node at (8.8,1.83) {$P'(1)=0$};
+\end{fig}
+\captionline{The curve touches each plateau with zero slope. Near zero the error contains $z^2$. Near one it contains $(1-z)^2$.}
+\gap
+For even $d\ge2$, integrate $[u(1-u)]^{d-1}$ from $0$ to $z$ and normalize the value at $1$ to get $P_d$. Section 4 bounds the error on the entire real line by $C^d[z(1-z)]^d$ for a constant depending on the cut.
+\end{panel}\hfill
+\begin{panel}
+\sub{Keep the rows fixed through every shift}{from the paper}
+Each power $Y^k$ under $P_m$ uses $\mathbb E Y^{m+k}/\mathbb E Y^m$. Keep the same two bands of $s/m$ even as $k$ increases.
+\begin{fig}
+\foreach \y/\k in {4.4/0,3.35/1,2.3/2,1.25/{2d}}{
+\node[left] at (2,\y) {$k=\k$};
+\draw[secondary] (2.2,\y)--(11.3,\y);
+\draw[solidline,line width=3pt] (2.2,\y)--(2.85,\y);
+\draw[highlight,line width=3pt] (8.8,\y)--(10.1,\y);}
+\node at (2.2,.56) {$0$};\node at (9.45,.56) {$t_*$};\node at (11.4,.56) {$s/m$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Band widths are schematic. The denominator stays $m$. Only the sample law is used to average the polynomial inequality.}
+\gap
+For $d$ a sufficiently small multiple of $m$ rounded to an even integer, bounds on high differences control the flat remainders in both bands. The constants left by $P_d$ are $0$ and $1$. Including the discarded rows gives absolute error $O(e^{-\xi m})$ for some $\xi>0$.
+\end{panel}
+\takeaway{Shrink the neighbourhood until $|F_c(t)|<\xi/4$. Even the smaller mass, at least a constant times $e^{-m|F_c(t)|}/n$, beats the error.}
+
+\plate{6}{THE TWO PEAKS}{Equal growth rates still favour the upper peak}
+{The exact graph probabilities recover both masses with exponentially small relative error. Evaluating those probabilities introduces a second error.}
+\begin{panel}
+\sub{Where are the masses comparable?}{local argument}
+The saddle estimate in Section 1 gives upper to lower odds $r=nA(c)e^{mF_c(t)}$ up to relative error $O(m^{-1/2})$, with $A(c)$ positive and smooth near $c_*$.
+\begin{fig}
+\draw[axis] (.5,1.25)--(11.5,1.25) node[right] {$m$};
+\draw[solidline] (1,.53)--(10.3,4.72);
+\draw[dashed] (2.6,1.25)--(2.6,4.15)--(9,4.15)--(9,1.25);
+\fill[red] (9,4.15) circle(3pt);\fill[blue] (2.6,1.25) circle(3pt);
+\node[below] at (9,1.23) {$c_*\sqrt n$};
+\node[above] at (5.65,4.18) {height $\log n+O(1)$};
+\node[right] at (2.65,.62) {comparable masses};
+\node[above left] at (2.55,1.32) {$\log r=0$};
+\end{fig}
+\captionline{\argumentlabel{illustration}\quad Linearized log odds near the transition. The horizontal position of the crossing is understood up to bounded rounding.}
+\gap
+Along the stationary branch $dF_c(t(c))/dc=2t/c$. At $c_*$ the derivative of $mF_c(t)$ with respect to $m$ is therefore $2t_*$. To offset $\log n$ we need
+\[m=c_*\sqrt n-\frac{\log n}{2t_*}+O(1).\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Zoom in on each peak separately}{from the paper}
+Let $c\to c_0$ in the stated neighbourhood. On each side divide $Y$ by its moving centre, take the logarithm and multiply by $\sqrt m$.
+\begin{fig}
+\draw[axis] (.4,.75)--(11.6,.75);
+\foreach \x in {-4,-2,0,2,4}\draw (6+\x,.75)--++(0,-.1) node[below] {$\x$};
+\draw[solidline,samples=120,domain=-4:4] plot({6+\x},{.75+3.9*exp(-.5*(\x)*(\x))});
+\draw[highlight,dashed,samples=120,domain=-4:4] plot({6+\x},{.75+3.9/sqrt(3.6846)*exp(-.5*(\x)*(\x)/3.6846)});
+\node[blue] at (3,4.38) {lower};
+\node[red] at (9.4,2.88) {upper};
+\end{fig}
+\captionline{Densities of the limiting normals at $c_0=c_*$. The theorem gives weak convergence of the conditional laws.}
+\gap
+With $t_0=t(c_0)$ the limits are centred normals with variances
+\[1\quad(Y\le D),\qquad 1+\frac{2t_0}{2t_0-1}\quad(Y>D).\]
+Fix $c_0$ just below $c_*$. The upper peak becomes exponentially rare and still has its own Gaussian limit.
+\end{panel}
+\takeaway{A moment estimate can lose a whole peak. The graph count recovers its probability, and shifted moments reveal its width.}
+\end{document}

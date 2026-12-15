@@ -31,6 +31,7 @@
         in {
           # Manuscript build and stdlib-only verification.
           default = pkgs.mkShell { packages = base; };
+          visual = pkgs.mkShell { packages = base ++ [ pkgs.poppler-utils ]; };
           manuscript = pkgs.mkShell { packages = base; };
 
           # Adds Singular, for papers whose verification runs ideal computations.

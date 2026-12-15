@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [TeX source](main.tex)
+[Manuscript (PDF)](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [Visual guide](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) · [TeX source](main.tex)
 
 A high moment can be known to small relative error even if an entire
 peak of the contributing samples has been missed. Let $G$ be the skewness
@@ -17,6 +17,51 @@ We separate the peaks by applying a polynomial approximation to
 groups of terms held fixed across moment orders. Evaluating the graph
 probabilities by a saddle point gives relative error $O(m^{-1/2})$ on
 each side. We also obtain conditional Gaussian weak limits at both peaks.
+
+## Visual companion
+
+How can an accurate estimate miss an entire peak? The [six-plate guide](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf) follows one graph through the Gaussian calculation and shows how changing the moment order separates the two contributions.
+
+[![Cover. Two pairings illustrate small components and a larger component beside two peaks of moment-weighted skewness.](visual_proof/pages/page-1.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf)
+
+<p>
+<a id="proof-thumbnails" name="proof-thumbnails"></a><a name="user-content-proof-thumbnails"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=2"><img src="visual_proof/pages/page-2.png" width="128" alt="Go to proof plate 1"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=3"><img src="visual_proof/pages/page-3.png" width="128" alt="Go to proof plate 2"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=4"><img src="visual_proof/pages/page-4.png" width="128" alt="Go to proof plate 3"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=5"><img src="visual_proof/pages/page-5.png" width="128" alt="Go to proof plate 4"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=6"><img src="visual_proof/pages/page-6.png" width="128" alt="Go to proof plate 5"></a>
+<a href="https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=7"><img src="visual_proof/pages/page-7.png" width="128" alt="Go to proof plate 6"></a>
+</p>
+
+<details>
+<summary><strong>Show or hide all 6 plates</strong></summary>
+
+<a id="proof-plate-1" name="proof-plate-1"></a><a name="user-content-proof-plate-1"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 1. Losing a millionth of the total can lose all of the rarer contribution.](visual_proof/pages/page-2.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=2)
+
+<a id="proof-plate-2" name="proof-plate-2"></a><a name="user-content-proof-plate-2"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 2. Balancing the labels on three edges and expanding the Gaussian covariance give the same flow count.](visual_proof/pages/page-3.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=3)
+
+<a id="proof-plate-3" name="proof-plate-3"></a><a name="user-content-proof-plate-3"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 3. Add a pair of vertices while keeping the four vertices of a larger component fixed.](visual_proof/pages/page-4.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=4)
+
+<a id="proof-plate-4" name="proof-plate-4"></a><a name="user-content-proof-plate-4"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 4. Two maxima of the component rate give different multipliers for successive moments.](visual_proof/pages/page-5.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=5)
+
+<a id="proof-plate-5" name="proof-plate-5"></a><a name="user-content-proof-plate-5"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 5. A polynomial flat at both centres separates the two groups of fixed rows.](visual_proof/pages/page-6.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=6)
+
+<a id="proof-plate-6" name="proof-plate-6"></a><a name="user-content-proof-plate-6"></a>[↑ Thumbnails](#user-content-proof-thumbnails)
+
+[![Plate 6. The factor n shifts comparable masses to earlier orders. The upper conditional Gaussian limit is wider.](visual_proof/pages/page-7.png)](https://tavisrudd.github.io/skewness-peaks/visual_proof/guide.pdf#page=7)
+
+</details>
 
 ## The two experiments
 
@@ -37,6 +82,8 @@ It does not identify a sample observation with a graph component.
 With Nix flakes enabled, run `make check` in this directory to rebuild
 in a temporary directory and compare the PDF byte for byte. Run
 `make update` to regenerate the tracked PDF.
+
+Run `make visual` to rebuild the guide and check the PDF and page images byte for byte. Use `make visual-update` to regenerate them.
 
 ## AI assistance
 
