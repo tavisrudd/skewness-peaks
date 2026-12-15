@@ -4,7 +4,7 @@
 
 Tavis Rudd · December 2026
 
-[Manuscript (PDF)](main.pdf) · [TeX source](main.tex)
+[Manuscript (PDF)](https://tavisrudd.github.io/skewness-peaks/main.pdf) · [TeX source](main.tex)
 
 A high moment can be known to small relative error even if an entire
 peak of the contributing samples has been missed. Let $G$ be the skewness
