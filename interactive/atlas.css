@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; }
+body { margin: 0; background: var(--paper, Canvas); color: var(--ink, CanvasText); }
+main { max-width: 32em; padding: 1rem; margin: auto; }
+h1 { font-size: 1.25rem; margin: 0; }
+a { color: var(--blue); }
+body.embed h1 { display: none; }
+.labels { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.bar { background: var(--rust); margin: .45em 0; }
+#lower { background: var(--blue); height: 1.4em; }
+label { margin-top: 1.3em; }
+input { margin: .75em 0 0; width: 100%; accent-color: var(--blue); }

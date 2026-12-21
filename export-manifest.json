@@ -1,6 +1,6 @@
 {
-  "content_sha256": "4e8994d15f9b97d895a005d73a06699e9d6a57ea08d188b8d83d4e2b95c594ad",
-  "excluded_path_count": 0,
+  "content_sha256": "c2b67f3103e1bb195eea3534aa4b6852b484cd72c42803c5a14ca8c91018f1c3",
+  "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
   "files": [
@@ -48,11 +48,11 @@
       "source_blob": "5df88f848073f09881a44f0d78de5451b1c46579"
     },
     {
-      "bytes": 500,
+      "bytes": 422,
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "6e031e7ed50f1bfb5391be943f06980d84a5c30e80d1948b3d1de11564f0c32a",
+      "sha256": "3265718a43e6afbf21f657bfcf1c419fa3f149512fe77bab8c4cb363eea26b08",
       "source_blob": null
     },
     {
@@ -92,6 +92,60 @@
       "source_blob": "737c1de96dbc8ef96b3b88bb3bf5c507c02499ba"
     },
     {
+      "bytes": 568,
+      "mode": "100644",
+      "path": "interactive/atlas.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "af1086c933365ad86b65fdf99c9d99bc51a458c5189d01eed1d18e2a86ab81f0",
+      "source_blob": "8f456be77dae06636757a04e629973c281cd4b73"
+    },
+    {
+      "bytes": 1483,
+      "mode": "100644",
+      "path": "interactive/flow.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "a686ce2dd3a915bf2bee793c3ac5e1480b6b493888e83b1a854c596c931ceb10",
+      "source_blob": "64c84b301fb6b77297f918d2f7cfaa84a988c0be"
+    },
+    {
+      "bytes": 507,
+      "mode": "100644",
+      "path": "interactive/shared/figure_type.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "10f1df2ca0ab74cdf1c5cff57feb190cab3e9199d99537f64984cb47df2a3a25",
+      "source_blob": "1a2e71b113d44f8bf459077ea1dd00f3d3379236"
+    },
+    {
+      "bytes": 1067,
+      "mode": "100644",
+      "path": "interactive/shared/figure_type.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "8863346fc486e57f2e7918aca82b59ac1cacde5f09d1fb37702b4a61bd190b83",
+      "source_blob": "e1c72c955e27b15bce854367f443143c717cd137"
+    },
+    {
+      "bytes": 540,
+      "mode": "100644",
+      "path": "interactive/shared/palette.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "96f74633a21657ad0e4bbdb248c4d79bb40ab49e3831dad8d1388fb273620015",
+      "source_blob": "52b3f9e7e87444405c9e8c2b913903e1967f8ba1"
+    },
+    {
+      "bytes": 1073,
+      "mode": "100644",
+      "path": "interactive/shift.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "a703821f2b62604aba8031c31be14c8461deaa6dbb2d4ec58acbf3db8e127241",
+      "source_blob": "6293b9f5ddc98cd8cb0d6a148fa85cb1956a6d74"
+    },
+    {
       "bytes": 356295,
       "mode": "100644",
       "path": "main.pdf",
@@ -101,13 +155,49 @@
       "source_blob": "1760a4b7acbb8d647fbbf4e72ce70177dbf3ee08"
     },
     {
-      "bytes": 31466,
+      "bytes": 32222,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "8130dd079600a5f6a74e475c879478b4ca853f5a377e2d2c6c2069166c319159",
-      "source_blob": "745bc403ae537924a504233591b6b038dc291cdd"
+      "sha256": "26cec6f173d3dcd4c57c8cef1de93c3c7d14d2c5d6caf6d17f844d038e6475b2",
+      "source_blob": "32cd3e26da26c587ca9ead5c0cafa96d333463c9"
+    },
+    {
+      "bytes": 30047,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "6843958f54f1fdc4e0501fbb3bdbe38d3e078de9d5a65466305d885af747728b",
+      "source_blob": "59d64689c4159bf521374a51346ac113d40647b1"
+    },
+    {
+      "bytes": 1830,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "c5279e533c06884ea79f771c4d15937f96f4877ddfc8191acc51a9b29b33fe34",
+      "source_blob": "f936c3ba562f17b0f45864968cd00f37cd5b6a1a"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 436,
+      "mode": "100644",
+      "path": "release-history.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "bee998d31cd663e632b1d89a4fde62cf5b0004e5052ad97a434c61013e39f1d3",
+      "source_blob": "088ed6794f1c697424b4e841f9a9a217c5feeddb"
     },
     {
       "bytes": 2662,
@@ -124,8 +214,8 @@
       "path": "visual_proof/guide.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "e2090d9a1937a9c1eac29da54ec280695ba91b12917a81e7a34dca6ab68ea94b",
-      "source_blob": "2074455065d491ca96690e9d357494df8d3228a3"
+      "sha256": "cf6b66381a7ab4844c362dd2ac91143098e1b229ec00ff77ed2f8c47834bf594",
+      "source_blob": "43d22bedccf2ba2840a05f1ecc637a0e22c525fc"
     },
     {
       "bytes": 18075,
@@ -137,13 +227,13 @@
       "source_blob": "068f16662b99fad94a59c2cb9115a0c64a066719"
     },
     {
-      "bytes": 168380,
+      "bytes": 165187,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "f1a5d3e9cc88080848149cf985e46fb203b26fa40a73239af295923a04dee276",
-      "source_blob": "b8ef619ec3f9664ecd79d42978b3e3422b73e540"
+      "sha256": "7688c15de4c8485978d766556c24ea1d8dc4f9e163d18876847724e129614e92",
+      "source_blob": "850b24b847108186c64e7e7ca0dd30b0cf94070a"
     },
     {
       "bytes": 314009,

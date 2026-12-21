@@ -20,6 +20,7 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\eps}{\varepsilon}
 \newcommand{\N}{\mathcal N}
+\input{reader-annotations}
 \title{Recovering Rare Peaks of Sample Skewness from Graph Moments}
 \author{Tavis Rudd}
 \date{December 2026}
@@ -39,7 +40,7 @@ probabilities by a saddle point gives relative error $O(m^{-1/2})$ on
 each side. We also obtain conditional Gaussian weak limits at both peaks.
 \end{abstract}
 
-\section{What a total moment can hide}
+\section{What a total moment can hide}\label{sec:total}\ReaderFocus{thm:transfer}\ReaderPlate{1}\ReaderCites{Fisher,BM,Smith,AGL,WY,FMMS}
 
 Suppose two groups of samples contribute $1$ and $\ee^{-\eta m}$ to
 a moment, with $\eta>0$. Dropping the second group entirely still
@@ -88,7 +89,7 @@ integers $m$ with $|c-c_*|\le\eps$,
  \qquad
  \frac{\PP_m(Y>D)}{\QQ_m(J>K)}=1+O(\ee^{-\kappa m}).
 \end{equation}
-\end{theorem}
+\end{theorem}\uses{lem:graph,lem:difference}\ReaderInteractive{shift}
 
 The theorem compares probabilities in separate experiments. It gives
 no coupling and makes no assertion about an individual observation
@@ -127,7 +128,7 @@ $F_c(t)=-\log(1-t)-2t$ has derivative $2t/c>0$. At $c_*$ the rates
 balance, but the factor $n$ favours the upper peak. Comparable masses
 occur about $(\log n)/(2t_*)$ orders earlier (Corollary~\ref{cor:shift}).
 
-\begin{theorem}[Peak probabilities and conditional limits]\label{thm:peaks}
+\begin{theorem}[Peak probabilities and conditional limits]\label{thm:peaks}\uses{thm:transfer}
 In the setting of Theorem~\ref{thm:transfer}, decreasing $\eps$ if
 necessary, we have uniformly
 \begin{equation}\label{eq:sides}
@@ -144,7 +145,7 @@ Under $\PP_m$ the conditional weak limits are
       \N\left(0,1+\frac{2t_0}{2t_0-1}\right).
 \end{align*}
 Each limit also holds with the logarithm replaced by its argument minus one.
-\end{theorem}
+\end{theorem}\uses{thm:transfer,lem:graph}
 
 For example, fix $c_0<c_*$ in the interior of this interval and take
 $m=\lfloor c_0\sqrt n\rfloor$. The upper probability is exponentially
@@ -178,7 +179,7 @@ Musco and Sidford \cite[Lemma 5.2]{FMMS}. The work in passing to
 \eqref{eq:transfer} is to control it beyond the interval between the
 centres and to pay for its growing degree from the variation of the rows.
 
-\section{From centred observations to flows}\label{sec:flows}
+\section{From centred observations to flows}\label{sec:flows}\ReaderPlate{2}
 
 Let $R^2=\sum_i(Z_i-\bar Z)^2$. The residual vector is a standard
 Gaussian on the hyperplane of coordinate sum zero. Its direction
@@ -246,7 +247,7 @@ $\nu=(n-1)/2$, the radial moment and gamma duplication give
 \end{equation}
 Indeed $\E R^{6\ell}=2^{3\ell}\Gamma(\nu+3\ell)/\Gamma(\nu)$.
 
-\section{The two parts of the graph sum}\label{sec:graph}
+\section{The two parts of the graph sum}\label{sec:graph}\ReaderPlate{4}
 
 Call a component of $2j$ vertices large if $j>K_\ell=\lfloor\delta\ell\rfloor$.
 Let $S_\ell,L_\ell,U_\ell$ denote the parts of $R_\ell$ with zero,
@@ -278,6 +279,7 @@ For $K_\ell<j\le\ell$ we claim
 \begin{equation}\label{eq:connected}
  \frac{\lambda_j}{n^{j+1}d_j}=\ee^{-1}+O(1/j+j/n).
 \end{equation}
+\ReaderScope{par:loop}{Loop factorial moments}%
 Use a uniform pairing on $N=2j$ vertices in this calculation.
 If $B$ is its number of loops, choosing the vertices and the two
 slots for each loop gives
@@ -289,7 +291,9 @@ Telescoping gives an error from one of $O((1+p^2)/N)$, a bound also
 valid for $p>N$ when the moment is zero. Inclusion-exclusion with
 coefficients $(-1)^p/p!$ gives $\Pr(B=0)=\ee^{-1}+O(1/N)$.
 Parallel edges are still allowed.
+\ReaderScopeEnd%
 
+\ReaderScope{par:cut}{Crossing edges}%
 To exclude disconnections and bridges, count nonempty subsets of size
 $k\le N/2$ with $q=0$ or $1$ crossing edges. For $k\equiv q\pmod2$
 the expected count is
@@ -309,8 +313,10 @@ $\mathcal H(u)=-u\log u-(1-u)\log(1-u)$. The total is $O(1/N)$.
 Every edge left on a connected bridgeless graph belongs to a cycle.
 The uniform-label argument of Section~\ref{sec:flows} loses at most
 $3j/n$ of its flows. This proves \eqref{eq:connected}.
+\ReaderScopeEnd%
 
 \paragraph{The remaining small components.}
+\ReaderScope{par:small}{Small components}%
 Let $S(p)$ be the small-component sum on $2p$ vertices, $0\le p\le\ell$,
 normalized as in \eqref{eq:rows} with the cutoff still $K_\ell$.
 For multiplicities $r_j$ its terms are
@@ -343,6 +349,7 @@ $p^2/n$ is bounded. At $p=0$ the formula is exact. Thus
  S(p)=\exp(15p^2/n)+O(1/\ell)
 \end{equation}
 uniformly, giving \eqref{eq:small} at $p=\ell$.
+\ReaderScopeEnd%
 
 \paragraph{A single large component.}
 Selecting its vertices gives exactly
@@ -385,6 +392,7 @@ by the mesh times the integral of the absolute derivative.
 The integral contributes $\sqrt{2\pi/B_x}$, giving \eqref{eq:large}.
 
 \paragraph{Several large components.}
+\ReaderScope{par:merge}{Merging components}%
 For fractions $u_i=j_i/\ell$ of total $u$, the corresponding weight is
 at most $\fall{\ell}{u\ell} S(\ell-u\ell)\prod_i(\lambda_{j_i}/b_1^{j_i})$.
 Stirling's formula bounds this by a polynomial times
@@ -397,6 +405,7 @@ rate, since $(p+q)\log(p+q)-p\log p-q\log q$ increases in each
 argument. Now $F_x(u)\le F_x(v)$. Shrink the neighbourhood so
 $|F_x(v)|<\delta\log2$. The loss is exponential relative to both
 \eqref{eq:small} and \eqref{eq:large}, proving \eqref{eq:several}.
+\ReaderScopeEnd%
 \end{proof}
 
 Dividing \eqref{eq:large} by \eqref{eq:small} at $\ell=m$ gives
@@ -404,14 +413,15 @@ $r(1+O(m^{-1/2}))$. Normalizing the two weights and using
 \eqref{eq:several} proves the graph assertion of Theorem~\ref{thm:peaks}.
 We now set aside this approximation and work with the exact rows.
 
-\section{Separating the peaks}\label{sec:separate}
+\section{Separating the peaks}\label{sec:separate}\ReaderPlate{5}
 
 We want to evaluate $\E_m\ind_{\{Y>D\}}$, where $\E_m$ denotes
 expectation under $\PP_m$. We first choose the shape of a polynomial
 bound. How high its degree can be will depend on the graph rows.
 
-\subsection{A step bound on the whole real line}
+\subsection{A step bound on the whole real line}\label{sec:step}\ReaderCites{FMMS}
 
+\ReaderScope{par:step}{Step approximation}%
 Write $z=(y-a)/(b-a)$ and $\theta=(D-a)/(b-a)$. For an even integer
 $d\ge2$ put
 \[
@@ -441,8 +451,9 @@ sums of $P,P-1,W$ are at most $C_2^d$ with $C_2\ge1$ independent of
 $d$. This follows by the binomial expansion and submultiplicativity
 of the coefficient sum under products, since all affine substitutions
 are fixed.
+\ReaderScopeEnd%
 
-\subsection{The same rows at different orders}
+\subsection{The same rows at different orders}\label{sec:orders}\ReaderPlate{3}
 
 For small fixed $h>0$ use disjoint intervals
 $I_0=[0,h]$ and $I_1=[t_*-h,t_*+h]$ bounded away from $1$.
@@ -483,7 +494,7 @@ So is $R_{\ell+1}/R_\ell$ by Lemma~\ref{lem:graph}, since the phase
 has bounded derivative here. The identity follows by stationarity.
 Take $C\ge1$ independent of any further decrease in $\alpha$.
 
-\subsection{High centred powers}
+\subsection{High centred powers}\label{sec:powers}
 
 Write $p_0=a$ and $p_1=b$. For a single retained row,
 applying its functional to $(y-p_g)^j$ amounts to taking a forward
@@ -540,7 +551,7 @@ $p_g^j j!(Td)^{-j}\ee^d\le(2p_g/T)^j\ee^d\le\ee^{-Ld}$.
 The weights $w_s$ are nonnegative and sum to at most one on each group.
 \end{proof}
 
-\subsection{From absolute to relative error}
+\subsection{From absolute to relative error}\label{sec:relative}
 
 \begin{proof}[Proof of Theorem~\ref{thm:transfer}]
 Take $L>\log(C_1C_2)+2$. Choose $h$ and the neighbourhood as in
@@ -582,7 +593,7 @@ $\min(\theta,1-\theta)$. Subtracting the comparisons at the endpoints
 shows that the mass between them is exponentially small even relative
 to the smaller peak.
 
-\section{Widths and the location of the transition}
+\section{Widths and the location of the transition}\label{sec:widths}\ReaderFocus{thm:peaks}
 
 \begin{proof}[Proof of Theorem~\ref{thm:peaks}]
 Theorem~\ref{thm:transfer} and the graph estimates give
@@ -651,7 +662,7 @@ If $h_n=m-c_*\sqrt n+(\log n)/(2t_*)\to h\in\R$, then under $\PP_m$,
  \frac{w}{1-w}=A(c_*)\ee^{2t_*h}.
 \]
 Every real $h$ occurs along a subsequence of integer orders.
-\end{corollary}
+\end{corollary}\uses{thm:peaks}\ReaderPlate{6}
 \begin{proof}
 At $q=c_*\sqrt n$ the phase vanishes and its slope is $2t_*$.
 Taylor expansion gives

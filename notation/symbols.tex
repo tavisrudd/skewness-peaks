@@ -1,0 +1,822 @@
+\ReaderSymbol{sec:total}{G}
+  {Sample skewness}{Statistic}
+  {The third centred sample moment divided by the second centred moment raised to the power $3/2$.}
+  {}
+  {sec:total}
+\ReaderUse{paper-start}{sec:total}{G}
+\ReaderUse{sec:flows}{sec:total}{G}
+\ReaderSymbol{sec:total}{n}
+  {Sample size}{Integer}
+  {The number of independent standard normal observations, at least three. The edge labels are taken modulo this same number.}
+  {}
+  {sec:total}
+\ReaderUse{paper-start}{sec:total}{n}
+\ReaderUse{sec:flows}{sec:total}{n}
+\ReaderUse{sec:graph}{sec:total}{n}
+\ReaderUse{sec:separate}{sec:total}{n}
+\ReaderUse{sec:widths}{sec:total}{n}
+\ReaderSymbol{sec:total}{m}
+  {Moment index}{Positive integer}
+  {The moment of skewness has order $2m$. The graph has $2m$ labelled vertices.}
+  {}
+  {sec:total}
+\ReaderUse{paper-start}{sec:total}{m}
+\ReaderUse{sec:graph}{sec:total}{m}
+\ReaderUse{sec:separate}{sec:total}{m}
+\ReaderUse{sec:widths}{sec:total}{m}
+\ReaderSymbol{sec:total}{O}
+  {Order bound}{Asymptotic notation}
+  {The absolute value is bounded by a constant times the stated scale in the indicated regime.}
+  {}
+  {sec:total}
+\ReaderUse{paper-start}{sec:total}{O}
+\ReaderUse{sec:flows}{sec:total}{O}
+\ReaderUse{sec:graph}{sec:total}{O}
+\ReaderUse{sec:separate}{sec:total}{O}
+\ReaderUse{sec:widths}{sec:total}{O}
+\ReaderSymbol{sec:total}{Y}
+  {Scaled square of skewness}{Random variable}
+  {The nonnegative statistic $\sqrt n\,G^2$. Weighting the sample by its $m$th power separates the peaks.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{Y}
+\ReaderUse{sec:separate}{sec:total}{Y}
+\ReaderUse{sec:widths}{sec:total}{Y}
+\ReaderSymbol{sec:total}{\eta}
+  {Rate in the opening example}{Positive constant}
+  {The second group contributes $\ee^{-\eta m}$ when the first contributes one.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{Z_i}
+  {Normal observation}{Random variable}
+  {The observation at index $i$, independent of the others and standard normal.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{Z_i}
+\ReaderSymbol{sec:total}{\bar Z}
+  {Sample mean}{Statistic}
+  {The arithmetic mean of the $n$ observations.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{\bar Z}
+\ReaderSymbol{sec:total}{i}
+  {Observation index}{Integer}
+  {The index runs from one to $n$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{i}
+\ReaderSymbol{sec:total}{j}
+  {Moment order}{Integer}
+  {The exponent applied to each deviation from the sample mean.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{M_j}
+  {Centred sample moment}{Statistic}
+  {The average of the $j$th powers of the deviations from the sample mean. The denominator is $n$.}
+  {}
+  {sec:total}
+\ReaderAlias{sec:total}{M_j}{M_2,M_3}
+\ReaderSymbol{sec:total}{\dd}
+  {Differential}{Integration notation}
+  {Indicates the measure or variable of integration.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{\dd}
+\ReaderSymbol{sec:total}{\PP}
+  {Original law}{Probability measure}
+  {The joint law of the independent standard normal observations.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{\E}
+  {Expectation}{Averaging operator}
+  {The average under the original sample law before moment weighting.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{\E}
+\ReaderUse{sec:widths}{sec:total}{\E}
+\ReaderSymbol{sec:total}{\PP_m}
+  {Weighted sample law}{Probability measure}
+  {Multiply the original sample law by $Y^m$ and divide by its expectation.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{\PP_m}
+\ReaderUse{sec:widths}{sec:total}{\PP_m}
+\ReaderSymbol{sec:total}{\QQ_m}
+  {Weighted pairing law}{Probability measure}
+  {The probability of a pairing of the $6m$ slots is proportional to its number of nowhere-zero flows modulo $n$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{\QQ_m}
+\ReaderSymbol{sec:total}{J}
+  {Largest component size in pairs}{Integer}
+  {Half the number of vertices in the largest component of the pairing graph.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{J}
+\ReaderSymbol{sec:total}{K}
+  {Component cutoff}{Integer}
+  {The floor of $\delta m$. The graph event $J>K$ detects a large component.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{K}
+\ReaderSymbol{sec:total}{\delta}
+  {Cutoff fraction}{Positive constant}
+  {A sufficiently small fixed fraction of the total number of vertices, used to distinguish large components.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{\delta}
+\ReaderSymbol{sec:total}{c}
+  {Scaled moment index}{Positive real number}
+  {The ratio $m/\sqrt n$, restricted to a neighbourhood of the transition for the main results.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{c}
+\ReaderUse{sec:widths}{sec:total}{c}
+\ReaderSymbol{sec:total}{t_*}
+  {Critical component fraction}{Real number}
+  {The unique root of $-\log(1-t_*)=2t_*$ strictly between one half and one.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{t_*}
+\ReaderUse{sec:separate}{sec:total}{t_*}
+\ReaderUse{sec:widths}{sec:total}{t_*}
+\ReaderSymbol{sec:total}{c_*}
+  {Critical ratio}{Positive real number}
+  {The value $(18t_*(1-t_*))^{-1/2}$ at which the two exponential rates agree.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{c_*}
+\ReaderUse{sec:separate}{sec:total}{c_*}
+\ReaderUse{sec:widths}{sec:total}{c_*}
+\ReaderSymbol{sec:total}{t}
+  {Stationary fraction}{Function of the scaled order}
+  {The solution above one half of $18c^2t(1-t)=1$, for $c$ near $c_*$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{t}
+\ReaderUse{sec:separate}{sec:total}{t}
+\ReaderUse{sec:widths}{sec:total}{t}
+\ReaderSymbol{sec:total}{a}
+  {Lower peak centre}{Positive real number}
+  {At scaled order $c$ the lower centre is $a(c)=12c$. Without an argument it denotes the value at $c_*$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{a}
+\ReaderUse{sec:widths}{sec:total}{a}
+\ReaderSymbol{sec:total}{b}
+  {Upper peak centre}{Positive real number}
+  {The upper centre is $b(c)=12c/(1-t(c))$. Without an argument it denotes the value at $c_*$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{b}
+\ReaderUse{sec:widths}{sec:total}{b}
+\ReaderSymbol{sec:total}{D}
+  {Separating threshold}{Real number}
+  {A fixed value strictly between $a$ and $b$. It divides the lower and upper events for $Y$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{D}
+\ReaderUse{sec:widths}{sec:total}{D}
+\ReaderSymbol{sec:total}{\eps}
+  {Neighbourhood radius}{Positive constant}
+  {Bounds the allowed distance between $c$ and $c_*$.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{\kappa}
+  {Transfer rate}{Positive constant}
+  {Controls exponential decay of the relative error in comparing each sample event with its graph counterpart.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{s}
+  {Row index}{Nonnegative integer}
+  {Twice this index is the number of vertices outside two-vertex components.}
+  {}
+  {sec:total}
+\ReaderUse{sec:flows}{sec:total}{s}
+\ReaderUse{sec:graph}{sec:total}{s}
+\ReaderUse{sec:separate}{sec:total}{s}
+\ReaderSymbol{sec:total}{u}
+  {Component fraction}{Real number}
+  {The fraction of vertices in a component, between zero and one.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{F_c}
+  {Exponential rate}{Real function}
+  {The rate for a component occupying fraction $u$ at scaled order $c$, with endpoint values defined by continuity.}
+  {}
+  {sec:total}
+\ReaderUse{sec:separate}{sec:total}{F_c}
+\ReaderSymbol{sec:total}{A}
+  {Odds prefactor}{Positive function}
+  {The factor multiplying $n\exp(mF_c(t))$ in the approximation to upper versus lower odds.}
+  {}
+  {sec:total}
+\ReaderUse{sec:widths}{sec:total}{A}
+\ReaderSymbol{sec:total}{r}
+  {Approximate odds}{Positive real number}
+  {The leading approximation to the upper probability divided by the lower probability, including the factor $n$.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{r}
+\ReaderSymbol{sec:total}{c_0}
+  {Limiting scaled order}{Real number}
+  {The limit of $m/\sqrt n$ along the sequence used for the conditional limits.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{t_0}
+  {Limiting stationary fraction}{Real number}
+  {The value of the stationary branch at $c_0$.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{\N}
+  {Normal law}{Probability distribution}
+  {The arguments give the mean and variance of a Gaussian distribution.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:total}{\lambda}
+  {Stretched exponential exponent}{Real number}
+  {The exponent in the comparison with the critical maximum result cited in the related work.}
+  {}
+  {sec:total}
+\ReaderSymbol{sec:flows}{R}
+  {Residual radius}{Random variable}
+  {The Euclidean length of the vector of deviations from the sample mean.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{X_i}
+  {Scaled residual}{Random variable}
+  {The deviation of observation $i$ from the sample mean multiplied by $\sqrt n$.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{C}
+  {Gaussian cubic}{Random variable}
+  {The average of the cubed scaled residuals, equal to $R^3 G$.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{\ell}
+  {Variable moment index}{Nonnegative integer}
+  {The order in the moment of $Y$, varied with $n$ fixed.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:graph}{sec:flows}{\ell}
+\ReaderUse{sec:separate}{sec:flows}{\ell}
+\ReaderUse{sec:widths}{sec:flows}{\ell}
+\ReaderSymbol{sec:flows}{b_\ell}
+  {Pairing coefficient}{Formal series coefficient}
+  {The moment of $C$ of order $2\ell$ divided by $(2\ell)!$. Multiplying back by that factorial gives the total flow count.}
+  {}
+  {sec:flows}
+\ReaderAlias{sec:flows}{b_\ell}{b_1}
+\ReaderUse{sec:graph}{sec:flows}{b_\ell}
+\ReaderUse{sec:separate}{sec:flows}{b_\ell}
+\ReaderSymbol{sec:flows}{\lambda_j}
+  {Connected pairing coefficient}{Formal series coefficient}
+  {The number of connected pairings on $2j$ vertices with nowhere-zero flows divided by $(2j)!$.}
+  {}
+  {sec:flows}
+\ReaderAlias{sec:flows}{\lambda_j}{\lambda_1,\lambda_2}
+\ReaderUse{sec:graph}{sec:flows}{\lambda_j}
+\ReaderSymbol{sec:flows}{j}
+  {Component index}{Positive integer}
+  {A connected component in the exponential series has $2j$ vertices.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:graph}{sec:flows}{j}
+\ReaderSymbol{sec:flows}{z}
+  {Series variable}{Indeterminate}
+  {The formal power records the number of vertex pairs.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{V}
+  {Vertex set}{Finite set}
+  {The labelled vertices of the fixed pairing graph.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{E}
+  {Edge set}{Finite set}
+  {The edges formed by the paired slots.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{S}
+  {Selected edges}{Subset}
+  {The edges on which the delta term in the covariance expansion is chosen.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{k}
+  {Component count}{Integer-valued function}
+  {Counts components of the spanning subgraph with edge set $S$, including isolated vertices.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{d_j}
+  {Unweighted pairing coefficient}{Positive number}
+  {The number of pairings of $6j$ slots divided by $(2j)!$.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:graph}{sec:flows}{d_j}
+\ReaderSymbol{sec:flows}{\fall{x}{s}}
+  {Falling factorial}{Product}
+  {Multiply successive terms starting at the first argument and decreasing by one for the number of factors given by the second argument.}
+  {}
+  {sec:flows}
+\ReaderAlias{sec:flows}{\fall{x}{s}}{\fall{\ell}{s},\fall Bp,\fall ps,\fall p{2i},\fall{\ell}{j},\fall{\ell}{u\ell},\fall ms,\fall{m+z}s}
+\ReaderUse{sec:graph}{sec:flows}{\fall{x}{s}}
+\ReaderUse{sec:separate}{sec:flows}{\fall{x}{s}}
+\ReaderSymbol{sec:flows}{x}
+  {Product or function argument}{Scalar}
+  {The starting value in a falling factorial or the order argument of the radial factor.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{R_\ell}
+  {Normalized graph sum}{Positive number}
+  {Multiply the pairing coefficient by the factorial of the order and divide by the matching power of $b_1$.}
+  {}
+  {sec:flows}
+\ReaderAlias{sec:flows}{R_\ell}{R_m}
+\ReaderUse{sec:graph}{sec:flows}{R_\ell}
+\ReaderUse{sec:separate}{sec:flows}{R_\ell}
+\ReaderUse{sec:widths}{sec:flows}{R_\ell}
+\ReaderSymbol{sec:flows}{A_s}
+  {Fixed row coefficient}{Formal series coefficient}
+  {The coefficient of $z^s$ in the normalized exponential for components of at least four vertices, independent of the order $\ell$.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:separate}{sec:flows}{A_s}
+\ReaderSymbol{sec:flows}{\nu}
+  {Half dimension}{Positive real number}
+  {Half the dimension $n-1$ of the residual hyperplane.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:separate}{sec:flows}{\nu}
+\ReaderSymbol{sec:flows}{H}
+  {Radial factor}{Positive function at moment orders}
+  {The common multiplier taking the normalized graph sum to the sample moment of $Y$.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:separate}{sec:flows}{H}
+\ReaderUse{sec:widths}{sec:flows}{H}
+\ReaderSymbol{sec:flows}{\Gamma}
+  {Gamma function}{Special function}
+  {The function extending the factorial by $\Gamma(k+1)=k!$ for nonnegative integers $k$.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:separate}{sec:flows}{\Gamma}
+\ReaderSymbol{sec:total}{\ee}
+  {Euler's number}{Constant}
+  {The base of natural logarithms.}
+  {}
+  {sec:total}
+\ReaderUse{sec:graph}{sec:total}{\ee}
+\ReaderUse{sec:separate}{sec:total}{\ee}
+\ReaderUse{sec:widths}{sec:total}{\ee}
+\ReaderSymbol{sec:flows}{\chi^2_{n-1}}
+  {Chi-square law}{Probability distribution}
+  {The squared residual length has this law with $n-1$ degrees of freedom.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{\ind_{i=j}}
+  {Equality indicator}{Function}
+  {One when the two vertex indices agree and zero otherwise.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{K_4}
+  {Complete graph}{Graph}
+  {Four vertices joined by all six possible edges.}
+  {}
+  {sec:flows}
+\ReaderSymbol{sec:flows}{\pi}
+  {Circle constant}{Real number}
+  {The ratio of a circle's circumference to its diameter.}
+  {}
+  {sec:flows}
+\ReaderUse{sec:graph}{sec:flows}{\pi}
+\ReaderSymbol{sec:graph}{N}
+  {Pairing size}{Even integer}
+  {The number $2j$ of labelled vertices in the uniform pairing calculation.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{u}
+  {Fraction of vertices}{Real number}
+  {A component takes fraction $j/\ell$ of the vertices. In the estimate for several large components this is their total fraction.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{x}
+  {Scaled variable order}{Positive real number}
+  {The order $\ell$ divided by $\sqrt n$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{v}
+  {Stationary component fraction}{Real number}
+  {The value $t(x)$ at the scaled variable order.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{F_x}
+  {Component rate}{Real function}
+  {The component rate at scaled order $x$, evaluated at a fraction of the vertices.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{K_\ell}
+  {Component cutoff}{Integer}
+  {A component is large if it has more than twice the integer part of $\delta\ell$ vertices.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{S_\ell}
+  {Small-component sum}{Normalized graph weight}
+  {The part of the normalized graph sum with no large component.}
+  {}
+  {sec:graph}
+\ReaderAlias{sec:graph}{S_\ell}{S_m}
+\ReaderUse{sec:separate}{sec:graph}{S_\ell}
+\ReaderUse{sec:widths}{sec:graph}{S_\ell}
+\ReaderSymbol{sec:graph}{L_\ell}
+  {Single large component sum}{Normalized graph weight}
+  {The part of the normalized graph sum with exactly one large component.}
+  {}
+  {sec:graph}
+\ReaderAlias{sec:graph}{L_\ell}{L_m}
+\ReaderUse{sec:separate}{sec:graph}{L_\ell}
+\ReaderUse{sec:widths}{sec:graph}{L_\ell}
+\ReaderSymbol{sec:graph}{U_\ell}
+  {Several large components sum}{Normalized graph weight}
+  {The part of the normalized graph sum with at least two large components.}
+  {}
+  {sec:graph}
+\ReaderAlias{sec:graph}{U_\ell}{U_m}
+\ReaderUse{sec:separate}{sec:graph}{U_\ell}
+\ReaderUse{sec:widths}{sec:graph}{U_\ell}
+\ReaderSymbol{sec:graph}{S}
+  {Remainder weight}{Function}
+  {The small-component sum on $2p$ vertices, using the cutoff for the full order $\ell$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{h}
+  {Tail tolerance}{Positive constant}
+  {A fixed tolerance for the exceptional fractions in the graph estimates.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{r_j}
+  {Multiplicity}{Nonnegative integer}
+  {The number of components of size $2j$ in the small-component sum.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{\tau}
+  {Exponential tilt}{Positive constant}
+  {Weights a row of index $s$ by $\exp(\tau s)$ to bound the tail.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{D_j}
+  {Coefficient bound}{Positive number}
+  {The upper bound for a tilted component term in the exponent of the small-component estimate.}
+  {}
+  {sec:graph}
+\ReaderAlias{sec:graph}{D_j}{D_{j+1},D_2}
+\ReaderSymbol{sec:graph}{B}
+  {Loop count}{Random integer}
+  {The number of loops in a uniform pairing on $N$ vertices.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{y}
+  {Scaled deviation}{Real number}
+  {The difference between $j$ and $\ell v$ divided by $\sqrt\ell$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{B_x}
+  {Rate curvature}{Positive number}
+  {The negative second derivative of $F_x$ at its interior maximum $v$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{u_i}
+  {Large component fraction}{Positive number}
+  {The proportion $j_i/\ell$ of vertices in large component $i$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{j_i}
+  {Large component index}{Integer}
+  {Half the number of vertices in large component $i$.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{\eta}
+  {Graph error rate}{Positive constant}
+  {Controls the exponential loss from several large components relative to either leading group.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{\E}
+  {Pairing expectation}{Averaging operator}
+  {Expectation under a uniform pairing of the slots on $N$ vertices.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{\Pr}
+  {Pairing probability}{Probability measure}
+  {The uniform pairing law used to estimate connected weights.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{C}
+  {Taylor bound constant}{Positive constant}
+  {Controls the error in the local Gaussian comparison.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:graph}{\gamma}
+  {Gaussian decay rate}{Positive constant}
+  {Controls decay away from the stationary point in the local Gaussian comparison.}
+  {}
+  {sec:graph}
+\ReaderSymbol{sec:separate}{d}
+  {Vanishing order}{Even integer}
+  {The order of vanishing used for the step approximation. In the difference estimate this is the largest even integer at most $\beta m$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{z}
+  {Complex order shift}{Complex variable}
+  {The argument in the analytic continuation of the multiplier for a fixed row.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:orders}{sec:flows}{j}
+\ReaderSymbol{sec:powers}{j}
+  {Power or difference order}{Integer}
+  {The exponent of a centred monomial, hence the number of forward differences for a row.}
+  {}
+  {sec:powers}
+\ReaderSymbol{sec:separate}{h}
+  {Row tolerance}{Positive constant}
+  {The radius of the intervals around zero and $t_*$ used to retain rows.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{g}
+  {Group index}{Binary index}
+  {Zero selects the lower group and one selects the upper group.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:widths}{sec:separate}{g}
+\ReaderSymbol{sec:separate}{y}
+  {Polynomial argument}{Indeterminate}
+  {The variable of the polynomials used to separate the events.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{P}
+  {Step polynomial}{Polynomial}
+  {The normalized integral of a power of $u(1-u)$ in the rescaled coordinate. It vanishes to order $d$ at $a$ and equals one to that order at $b$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{W}
+  {Error polynomial}{Polynomial}
+  {The nonnegative polynomial $[z(1-z)]^d$ in the rescaled coordinate of the step approximation.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{k}
+  {Order increment}{Nonnegative integer}
+  {The monomial degree raises the moment index from $m$ to $m+k$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\alpha}
+  {Shift range}{Positive constant}
+  {Bounds the order increment as a fraction of $m$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\E_m}
+  {Weighted expectation}{Averaging operator}
+  {Expectation under the sample law weighted by the $m$th power of $Y$.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:widths}{sec:separate}{\E_m}
+\ReaderSymbol{sec:separate}{\gamma}
+  {Discarded-row rate}{Positive constant}
+  {Gives the exponential decay in the bound for omitted rows.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\beta}
+  {Degree scale}{Positive constant}
+  {The even vanishing order is chosen just below or equal to $\beta m$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{x}
+  {Real argument}{Real variable}
+  {The argument of the digamma function or of the function undergoing forward differencing.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\theta}
+  {Scaled threshold}{Real number}
+  {The value $(D-a)/(b-a)$ between zero and one.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{T}
+  {Circle scale}{Positive constant}
+  {The circles in the Cauchy estimate have radius $Td$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{q}
+  {Order argument}{Positive variable}
+  {A continuous moment index used to differentiate the phase.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{L}
+  {Desired decay rate}{Positive constant}
+  {The exponent per unit of vanishing order in the high difference bound.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{p_g}
+  {Fixed centre}{Positive number}
+  {The critical lower location $a$ for group zero and upper location $b$ for group one.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{p_g}{p_0,p_1}
+\ReaderSymbol{sec:separate}{B_s}
+  {Logarithmic correction}{Analytic function}
+  {The logarithm of the row multiplier after removing the power of its centre, with value zero at the origin.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{U}
+  {Normalized multiplier}{Analytic function}
+  {The exponential of the logarithmic correction for one retained row.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{C_1}
+  {Envelope constant}{Real number}
+  {A constant at least one whose $d$th power multiplies the error polynomial.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{C_2}
+  {Coefficient bound}{Real number}
+  {A constant at least one whose $d$th power controls absolute coefficient sums.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{T_g}
+  {Group functional}{Linear functional}
+  {Sums the retained row contributions for group $g$ on each monomial, extended by linearity.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{T_g}{T_0,T_1}
+\ReaderSymbol{sec:separate}{w_s}
+  {Row weight}{Nonnegative number}
+  {The fraction of the normalized graph sum at order $m$ coming from row $s$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\xi}
+  {Absolute error rate}{Positive constant}
+  {Controls the exponential error before dividing by the smaller graph probability.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{I_g}
+  {Row interval}{Closed interval}
+  {The interval $[0,h]$ for group zero or $[t_*-h,t_*+h]$ for group one.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{I_g}{I_0,I_1}
+\ReaderSymbol{sec:separate}{f_s}
+  {Row multiplier}{Function}
+  {The ratio of radial and falling factorial factors at shifted order and original order for the same row.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\rho}
+  {Disc scale}{Positive constant}
+  {The logarithmic correction is analytic on the disc of radius $\rho m$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{C_0}
+  {Logarithm bound}{Positive constant}
+  {Controls the linear and quadratic terms in the bound for the row logarithm.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\psi}
+  {Digamma function}{Special function}
+  {The logarithmic derivative of the gamma function.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:widths}{sec:separate}{\psi}
+\ReaderSymbol{sec:separate}{w}
+  {Trigamma argument}{Complex variable}
+  {The argument of the series for the derivative of the digamma function.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{u_1}
+  {Cube coordinate}{Integration variable}
+  {One coordinate of the unit cube in the integral for a forward difference.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{u_1}{u_j}
+\ReaderSymbol{sec:separate}{i}
+  {Summation index}{Nonnegative integer}
+  {Indexes factors in the falling product or terms in the series for the trigamma function.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\R}
+  {Real line}{Set}
+  {The set of real numbers.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:widths}{sec:separate}{\R}
+\ReaderSymbol{sec:separate}{\Phi_n}
+  {Stationary phase}{Function of order}
+  {The order multiplied by the value of the rate at the stationary fraction.}
+  {}
+  {sec:separate}
+\ReaderUse{sec:widths}{sec:separate}{\Phi_n}
+\ReaderSymbol{sec:separate}{\Delta}
+  {Forward difference}{Operator}
+  {The shifted value at $x+1$ minus the value at $x$.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{C}
+  {Moment growth bound}{Positive constant}
+  {Its $k$th power bounds the growth factor in the discarded-row estimate.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:separate}{\ind_{\{Y>D\}}}
+  {Upper event indicator}{Function}
+  {One for arguments above the threshold and zero elsewhere.}
+  {}
+  {sec:separate}
+\ReaderAlias{sec:separate}{\ind_{\{Y>D\}}}{\ind_{\{y>D\}}}
+\ReaderSymbol{sec:separate}{p_{d-1}}
+  {Sign approximation}{Polynomial}
+  {The polynomial in the cited sign approximation used to express the step polynomial.}
+  {}
+  {sec:separate}
+\ReaderSymbol{sec:widths}{k}
+  {Signed order shift}{Integer}
+  {An increment of order at most $\sqrt m$ in magnitude, allowed to be negative.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{E_g}
+  {Peak event}{Event}
+  {The lower event $Y\le D$ for group zero or the upper event $Y>D$ for group one.}
+  {}
+  {sec:widths}
+\ReaderAlias{sec:widths}{E_g}{E_0,E_1}
+\ReaderSymbol{sec:widths}{h}
+  {Limiting offset}{Real number}
+  {The limit of the order after subtracting the critical order and adding the logarithmic correction.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{h_n}
+  {Shifted order}{Real number}
+  {The displacement $m-c_*\sqrt n+(\log n)/(2t_*)$.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{w}
+  {Upper limiting mass}{Probability}
+  {The mass assigned to $b$ in the limiting distribution in the shifted window.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{u}
+  {Transform argument}{Real number}
+  {A fixed argument at which the log moment generating function is obtained by interpolation.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{B}
+  {Shift bound}{Positive constant}
+  {Limits the magnitude of $k$ to $B\sqrt m$.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{V_g}
+  {Dominant graph weight}{Positive number}
+  {The normalized sum with zero large components for the lower group or exactly one for the upper group.}
+  {}
+  {sec:widths}
+\ReaderAlias{sec:widths}{V_g}{V_0,V_1}
+\ReaderSymbol{sec:widths}{o}
+  {Little-oh notation}{Asymptotic notation}
+  {Dividing the error by the indicated scale gives a quantity tending to zero.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{x}
+  {Trigamma argument}{Positive variable}
+  {The large real argument in the derivative estimate for the digamma function.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{p_g}
+  {Moving centre}{Function}
+  {At scaled order $c$ the centres are $a(c)$ and $b(c)$ for groups zero and one.}
+  {}
+  {sec:widths}
+\ReaderAlias{sec:widths}{p_g}{p_0,p_1}
+\ReaderSymbol{sec:widths}{\delta_a}
+  {Point mass}{Probability measure}
+  {The probability distribution concentrated at the point in the subscript.}
+  {}
+  {sec:widths}
+\ReaderAlias{sec:widths}{\delta_a}{\delta_b}
+\ReaderSymbol{sec:widths}{q}
+  {Critical order}{Positive real number}
+  {The order $c_*\sqrt n$ at which the phase vanishes.}
+  {}
+  {sec:widths}
+\ReaderSymbol{sec:widths}{\ind_{E_g}}
+  {Event indicator}{Random variable}
+  {One on event $E_g$ and zero elsewhere.}
+  {}
+  {sec:widths}
+\ReaderSymbol{par:loop}{p}{Loop moment order}{Integer}{The order of the factorial moment of the number of loops.}{}{sec:graph}
+\ReaderSymbol{par:loop}{i}{Factor index}{Integer}{The factor index running from zero to one less than the factorial moment order.}{}{sec:graph}
+\ReaderSymbol{par:cut}{k}{Subset size}{Integer}{The number of vertices in the subset.}{}{sec:graph}
+\ReaderSymbol{par:cut}{q}{Crossing edges}{Integer}{The number of edges crossing the cut, zero or one.}{}{sec:graph}
+\ReaderSymbol{par:small}{p}{Remaining pairs}{Integer}{The number of vertex pairs remaining for small components.}{}{sec:graph}
+\ReaderSymbol{par:small}{i}{Four-vertex multiplicity}{Integer}{The multiplicity of four-vertex components.}{}{sec:graph}
+\ReaderSymbol{par:merge}{p}{First fraction}{Real number}{The first of the two fractions being merged.}{}{sec:graph}
+\ReaderSymbol{par:merge}{q}{Second fraction}{Real number}{The second of the two fractions being merged.}{}{sec:graph}
+\ReaderSymbol{par:merge}{i}{Component index}{Integer}{The index of a large component.}{}{sec:graph}
+\ReaderSymbol{par:step}{z}{Rescaled coordinate}{Real number}{The coordinate $(y-a)/(b-a)$ mapping the centres to zero and one.}{}{sec:separate}
+\ReaderSymbol{par:step}{u}{Integration variable}{Real number}{The integration variable in the polynomial defining the step approximation.}{}{sec:separate}
+\ReaderSymbol{sec:graph}{\lambda_{j_i}}{Connected weight}{Coefficient}{The connected pairing coefficient for a component of size $2j_i$.}{}{sec:flows}
+\ReaderSymbol{sec:separate}{R_{\ell+1}}{Next graph sum}{Positive number}{The normalized graph sum after increasing the order by one.}{}{sec:flows}
+\ReaderSymbol{sec:separate}{F_{q/\sqrt n}}{Rate at shifted order}{Real function}{The component rate evaluated at scaled order $q/\sqrt n$ in the phase formula.}{}{sec:total}
+\ReaderSymbol{sec:total}{\mathbb Z}{Integers}{Ring}{The edge labels belong to the integers modulo $n$.}{}{sec:total}
+\ReaderSymbol{sec:graph}{\mathcal H}{Binary entropy}{Real function}{The entropy $-u\log u-(1-u)\log(1-u)$ appearing in the cut estimate.}{}{sec:graph}

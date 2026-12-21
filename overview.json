@@ -1,0 +1,21 @@
+{
+  "context": "A group of samples can contribute so little to a high moment that an accurate estimate misses the group entirely. For normal samples weighted by an even power of their skewness, two groups concentrate around different values of \\(Y=\\sqrt n\\,G^2\\). Near the transition, [counting flows on graphs](result:thm:transfer) recovers each probability with exponentially small relative error.",
+  "results": [
+    ["thm:transfer", "The largest component distinguishes the two graph events."],
+    ["thm:peaks", "Each peak has a Gaussian limit on its own scale."],
+    ["cor:shift", "A logarithmic correction locates the change in the dominant peak."]
+  ],
+  "matters": [
+    "Suppose one group contributes 1 and a second contributes a millionth. Discarding the second changes the total by less than one part per million. It loses everything we wanted to know about the smaller group.",
+    "The graph calculation keeps track of the vertices outside two-vertex components. Increasing the moment order multiplies the contributions of the two groups by different factors. This lets us [separate the peaks](result:lem:difference) even when one is exponentially rare."
+  ],
+  "figure": {
+    "title": "One order further",
+    "text": "Move the offset \\(h\\) in the [shifted transition window](result:cor:shift). Increasing it by one corresponds to weighting the sample by one more power of \\(Y\\). The limiting odds of the upper peak grow by the ratio \\(b/a\\) of the two peak locations."
+  },
+  "guides": [{"pdf": "visual_proof/guide.pdf", "text": "Visual guide"}],
+  "related": [
+    {"paper": "skewness-k3", "relation": "The density at zero for six normal observations, before weighting by high powers."},
+    {"paper": "skewness-k3-five", "relation": "The corresponding central density for five observations."}
+  ]
+}
