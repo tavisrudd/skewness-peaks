@@ -3,8 +3,9 @@ export FORCE_SOURCE_DATE = 1
 SHELL := /bin/bash
 .PHONY: check update typeset
 
+# toolchain/ holds only the flake files, so Nix does not copy the paper into its store.
 check update:
-	nix develop 'path:.#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
+	nix develop 'path:./toolchain#manuscript-pdf' --command $(MAKE) typeset ACTION=$@
 
 typeset:
 	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
@@ -20,6 +21,6 @@ typeset:
 
 .PHONY: visual visual-update
 visual visual-update:
-	nix develop "path:$(CURDIR)#visual" -c \
+	nix develop "path:$(CURDIR)/toolchain#visual" -c \
 		env SOURCE_DATE_EPOCH=1797292800 FORCE_SOURCE_DATE=1 TZ=UTC LC_ALL=C \
 		python3 visual_proof/build.py $(if $(filter visual-update,$@),--update)
